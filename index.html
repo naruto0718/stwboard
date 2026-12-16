@@ -3,45 +3,41 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>흥부쌤의 See Think Wonder 비주얼 보드</title>
+
   <!-- 기본 메타 정보 -->
-<title>흥부쌤의 See Think Wonder 비주얼 보드 | 학생 동시 접속 실시간 탐구 보드</title>
-<meta name="description" content="교실 전자칠판과 학생 태블릿이 실시간으로 연결되어 관찰(See)·추론(Think)·질문(Wonder)을 함께 나누는 사고 가시화 탐구 보드입니다." />
+  <title>흥부쌤의 See Think Wonder 비주얼 보드 | 학생 동시 접속 실시간 탐구 보드</title>
+  <meta name="description" content="교실 전자칠판과 학생 태블릿이 실시간으로 연결되어 관찰(See)·추론(Think)·질문(Wonder)을 함께 나누는 사고 가시화 탐구 보드입니다." />
 
-<!-- Open Graph (카카오톡, 페이스북, 블로그 등 공유 미리보기) -->
-<meta property="og:type" content="website" />
-<meta property="og:site_name" content="흥부쌤의 교육LAB" />
-<meta property="og:title" content="흥부쌤의 See Think Wonder 비주얼 보드 | 학생 동시 접속 실시간 탐구 보드" />
-<meta property="og:description" content="교실 전자칠판과 학생 태블릿이 실시간으로 연결되어 관찰(See)·추론(Think)·질문(Wonder)을 함께 나누는 사고 가시화 탐구 보드입니다." />
-<meta property="og:url" content="https://stwboard.vercel.app/" />
-<meta property="og:image" content="https://stwboard.vercel.app/og-image.png" />
-<meta property="og:image:width" content="1200" />
-<meta property="og:image:height" content="630" />
+  <!-- Open Graph (카카오톡, 페이스북, 블로그 등 공유 미리보기) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="흥부쌤의 교육LAB" />
+  <meta property="og:title" content="흥부쌤의 See Think Wonder 비주얼 보드 | 학생 동시 접속 실시간 탐구 보드" />
+  <meta property="og:description" content="교실 전자칠판과 학생 태블릿이 실시간으로 연결되어 관찰(See)·추론(Think)·질문(Wonder)을 함께 나누는 사고 가시화 탐구 보드입니다." />
+  <meta property="og:url" content="https://stwboard.vercel.app/" />
+  <meta property="og:image" content="https://stwboard.vercel.app/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
 
-<!-- Twitter / X 공유 미리보기 -->
-<meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="흥부쌤의 See Think Wonder 비주얼 보드 | 학생 동시 접속 실시간 탐구 보드" />
-<meta name="twitter:description" content="교실 전자칠판과 학생 태블릿이 실시간으로 연결되어 관찰(See)·추론(Think)·질문(Wonder)을 함께 나누는 사고 가시화 탐구 보드입니다." />
-<meta name="twitter:image" content="https://stwboard.vercel.app/og-image.png" />
+  <!-- Twitter / X 공유 미리보기 -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="흥부쌤의 See Think Wonder 비주얼 보드 | 학생 동시 접속 실시간 탐구 보드" />
+  <meta name="twitter:description" content="교실 전자칠판과 학생 태블릿이 실시간으로 연결되어 관찰(See)·추론(Think)·질문(Wonder)을 함께 나누는 사고 가시화 탐구 보드입니다." />
+  <meta name="twitter:image" content="https://stwboard.vercel.app/og-image.png" />
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Noto Sans KR & Jua (fallback) -->
+
+  <!-- Google Fonts: Noto Sans KR & Jua -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet" />
-  <!-- QR 코드 생성 라이브러리 (오프라인/온라인 즉시 QR 렌더링) -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+  <!-- Firebase v10 Compat SDK (App + Realtime Database) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 
   <style>
     /* 제목·배지·버튼용 폰트: 학교안심 둥근미소 (눈누 CDN) */
-    @font-face {
-      font-family: 'HakgyoansimDunggeunmiso';
-      src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/2408-5@1.0/HakgyoansimDunggeunmisoTTF-R.woff2') format('woff2');
-      font-weight: 400;
-      font-style: normal;
-      font-display: swap;
-    }
     @font-face {
       font-family: 'HakgyoansimDunggeunmiso';
       src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/2408-5@1.0/HakgyoansimDunggeunmisoTTF-B.woff2') format('woff2');
@@ -57,7 +53,12 @@
 
     body {
       font-family: var(--font-body);
-      background: linear-gradient(135deg, #FFF5F8 0%, #FFFDF7 42%, #F0F9FF 76%, #F5F3FF 100%);
+      background-color: #FFFDF9;
+      background-image:
+        radial-gradient(circle at 12% 14%, rgba(255, 181, 167, 0.24) 0%, transparent 34%),
+        radial-gradient(circle at 86% 18%, rgba(124, 198, 254, 0.26) 0%, transparent 36%),
+        radial-gradient(circle at 82% 86%, rgba(140, 224, 184, 0.24) 0%, transparent 38%),
+        radial-gradient(circle at 18% 82%, rgba(253, 230, 138, 0.25) 0%, transparent 36%);
       background-attachment: fixed;
       color: #334155;
       -webkit-tap-highlight-color: transparent;
@@ -69,95 +70,78 @@
       letter-spacing: -0.01em;
     }
 
-    /* 파스텔 그라데이션 타이틀 */
-    .stw-title-grad {
-      background: linear-gradient(135deg, #0284C7 0%, #10B981 48%, #EC4899 100%);
+    .title-gradient {
+      background: linear-gradient(135deg, #FF758F 0%, #F59E0B 48%, #38BDF8 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       filter: drop-shadow(0 2px 0 rgba(255, 255, 255, 0.95));
     }
 
-    /* 배경 3D 파스텔 비눗방울 & 반짝이 장식 */
-    .pastel-bubble {
-      position: fixed;
-      border-radius: 9999px;
-      pointer-events: none;
-      z-index: 0;
-      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.95), rgba(186,230,253,0.34) 48%, rgba(254,205,211,0.3) 78%, rgba(233,213,255,0.22));
-      box-shadow: inset -6px -6px 14px rgba(147, 197, 253, 0.28), inset 6px 6px 14px rgba(255, 255, 255, 0.85), 0 8px 24px rgba(56, 189, 248, 0.08);
-      animation: floatBubble 9s ease-in-out infinite;
-    }
-    .pastel-sparkle {
-      position: fixed;
-      pointer-events: none;
-      z-index: 0;
-      animation: twinkle 3.6s ease-in-out infinite;
-    }
-    @keyframes floatBubble {
-      0%, 100% { transform: translateY(0) scale(1); }
-      50% { transform: translateY(-14px) scale(1.03); }
-    }
-    @keyframes twinkle {
-      0%, 100% { opacity: 0.4; transform: scale(0.9) rotate(0deg); }
-      50% { opacity: 0.95; transform: scale(1.15) rotate(12deg); }
-    }
-
-    /* 입체감 있는 클레이/토이 버튼 */
+    /* 클레이/토이 느낌 입체 버튼 */
     .btn-clay {
-      transition: transform 0.1s ease, box-shadow 0.14s ease, filter 0.15s ease;
+      transition: transform 0.12s ease, box-shadow 0.15s ease, filter 0.15s ease;
       user-select: none;
     }
     .btn-clay:active:not(:disabled) {
       transform: translateY(3px) scale(0.98);
     }
 
-    /* 포스트잇 등장 애니메이션 */
+    /* 카드 등장 애니메이션 */
     @keyframes popIn {
-      0% { opacity: 0; transform: scale(0.9) translateY(10px); }
+      0% { opacity: 0; transform: scale(0.92) translateY(10px); }
       100% { opacity: 1; transform: scale(1) translateY(0); }
     }
     .animate-pop-in {
-      animation: popIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: popIn 0.26s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
-    /* 드래그 오버 하이라이트 */
-    .stim-drop-active {
-      border-color: #0EA5E9 !important;
-      background-color: #F0F9FF !important;
-      box-shadow: 0 0 0 5px rgba(14, 165, 233, 0.25);
-    }
-
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-
-    /* 인쇄용 스타일 */
+    /* 인쇄용 레이아웃 */
     @media print {
       body { background: #FFFFFF !important; }
-      .no-print, .pastel-bubble, .pastel-sparkle { display: none !important; }
-      .print-grid-3 {
+      .no-print { display: none !important; }
+      .print-cols-3 {
         display: grid !important;
         grid-template-columns: repeat(3, 1fr) !important;
         gap: 12px !important;
       }
-      .locked-curtain { display: none !important; }
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col relative">
+<body class="min-h-screen flex flex-col">
 
-  <!-- ==================== 배경 파스텔 비눗방울 & 반짝이 ==================== -->
-  <div class="pastel-bubble w-28 h-28 top-24 left-6 opacity-70"></div>
-  <div class="pastel-bubble w-16 h-16 top-44 right-10 opacity-65" style="animation-delay: 2s;"></div>
-  <div class="pastel-bubble w-24 h-24 bottom-16 left-12 opacity-60" style="animation-delay: 3.8s;"></div>
-  <div class="pastel-bubble w-20 h-20 bottom-24 right-16 opacity-65" style="animation-delay: 1.4s;"></div>
-  <div class="pastel-sparkle top-28 right-1/4 text-amber-300 text-2xl">✦</div>
-  <div class="pastel-sparkle bottom-32 left-1/3 text-pink-300 text-xl" style="animation-delay: 1.1s;">✦</div>
-  <div class="pastel-sparkle top-1/2 right-8 text-sky-300 text-2xl" style="animation-delay: 2.2s;">✧</div>
+  <!-- ==================== 상단 공통 고정 헤더 ==================== -->
+  <header class="no-print sticky top-0 z-30 bg-[#FFFDF9]/90 backdrop-blur-md border-b-2 border-amber-200/70 shadow-sm">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <!-- 브랜드 로고 & 타이틀 -->
+      <div class="flex items-center gap-2.5 cursor-pointer" onclick="goLanding()">
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-br from-[#FFB5A7] via-[#FDE68A] to-[#7CC6FE] flex items-center justify-center text-2xl shadow-md border-2 border-white shrink-0">
+          🧠
+        </div>
+        <div>
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <span class="px-2.5 py-0.5 rounded-full bg-gradient-to-r from-[#FF8A80] to-amber-400 text-white font-display text-xs sm:text-sm shadow-sm">흥부쌤의</span>
+            <h1 class="font-display font-bold text-base sm:text-xl title-gradient leading-tight">See Think Wonder 비주얼 보드</h1>
+          </div>
+          <p class="hidden sm:block text-[11px] font-bold text-slate-400">학생 동시 접속 실시간 사고 가시화 탐구 보드</p>
+        </div>
+      </div>
 
-  <!-- ==================== 메인 루트 컨테이너 ==================== -->
-  <div id="app-root" class="relative z-10 flex-1 flex flex-col">
-    <!-- JS로 역할 선택 / 교사 보드 / 학생 화면이 렌더링됩니다 -->
-  </div>
+      <!-- 우측: 실시간 서버 연결 상태 배지 & 방 코드 표시 -->
+      <div class="flex items-center gap-2">
+        <div id="room-badge-wrap"></div>
+        <div id="conn-status-pill"
+          class="px-3 py-1.5 rounded-full bg-amber-50 border border-amber-200 text-amber-800 font-bold text-xs flex items-center gap-1.5 shadow-sm">
+          <span>🟡</span>
+          <span>연결 확인 중...</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 메인 스테이지 ==================== -->
+  <main id="app-stage" class="flex-1 flex flex-col">
+    <!-- 현재 화면(역할 선택 / 교사 보드 / 학생 입장 / 학생 보드)이 렌더링됩니다 -->
+  </main>
 
   <!-- ==================== 토스트 알림 ==================== -->
   <div id="toast-container" class="no-print fixed bottom-5 left-1/2 -translate-x-1/2 z-50 flex flex-col gap-2 pointer-events-none w-max max-w-[92vw]"></div>
@@ -167,27 +151,26 @@
     class="no-print fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center p-4">
     <div class="bg-[#FFFDF9] rounded-[2.4rem] shadow-2xl max-w-md w-full p-6 sm:p-8 border-4 border-sky-200 text-center space-y-5 animate-pop-in">
       <div class="flex items-center justify-between">
-        <span class="px-3.5 py-1 rounded-full bg-sky-100 text-sky-800 font-display text-xs sm:text-sm">📱 학생 태블릿 동시 참여</span>
+        <span class="px-3.5 py-1 rounded-full bg-sky-100 text-sky-800 font-display text-xs sm:text-sm">📱 학생 태블릿 QR 입장</span>
         <button onclick="closeModal('invite-modal')" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-rose-50 font-bold text-slate-600">✕</button>
       </div>
 
       <div class="space-y-1">
-        <p class="text-xs sm:text-sm font-bold text-slate-500">아래 QR코드를 스캔하거나 방 코드를 입력하세요!</p>
-        <div class="inline-block px-6 py-2 rounded-3xl bg-gradient-to-r from-sky-100 via-emerald-100 to-rose-100 border-2 border-white shadow-inner">
-          <div class="text-[11px] font-bold text-slate-500">수업 방 코드 (4자리)</div>
+        <p class="text-xs sm:text-sm font-bold text-slate-500">태블릿·스마트폰 카메라로 QR코드를 찍거나 방 코드를 입력하세요!</p>
+        <div class="inline-block px-7 py-2.5 rounded-3xl bg-gradient-to-r from-[#E0F2FE] via-[#DCFCE7] to-[#FFE4E6] border-2 border-white shadow-inner">
+          <div class="text-[11px] font-bold text-slate-500">4자리 수업 방 코드</div>
           <div id="invite-room-code" class="font-display font-bold text-5xl sm:text-6xl tracking-widest text-slate-800">0000</div>
         </div>
       </div>
 
-      <!-- QR 코드 렌더링 박스 -->
       <div class="bg-white p-4 rounded-3xl border-2 border-slate-200 shadow-sm inline-flex items-center justify-center mx-auto">
-        <div id="invite-qr-container"></div>
+        <img id="invite-qr-img" src="" alt="학생 참여 QR코드" class="w-52 h-52 object-contain rounded-xl" />
       </div>
 
       <div class="space-y-2">
-        <div id="invite-url-preview" class="text-[11px] text-slate-400 bg-slate-100 px-3 py-2 rounded-xl truncate font-mono"></div>
-        <button type="button" onclick="copyInviteLink()"
-          class="btn-clay w-full py-3.5 rounded-2xl bg-gradient-to-r from-sky-400 to-indigo-500 text-white font-display text-lg shadow-md border-2 border-white flex items-center justify-center gap-2">
+        <div id="invite-url-text" class="text-[11px] text-slate-400 bg-slate-100 px-3 py-2 rounded-xl truncate font-mono"></div>
+        <button type="button" onclick="copyInviteUrl()"
+          class="btn-clay w-full py-3.5 rounded-2xl bg-gradient-to-r from-sky-400 to-blue-500 text-white font-display text-lg shadow-md border-2 border-white flex items-center justify-center gap-2">
           <span>🔗</span>
           <span>학생 참여 링크 복사하기</span>
         </button>
@@ -195,74 +178,54 @@
     </div>
   </div>
 
-  <!-- ==================== 모달 2: 카드 확대 발표 모달 (Spotlight View) ==================== -->
+  <!-- ==================== 모달 2: 카드 확대 발표 모달 ==================== -->
   <div id="spotlight-modal" onclick="if(event.target===this) closeModal('spotlight-modal')"
     class="no-print fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm hidden items-center justify-center p-4 sm:p-6">
-    <div id="spotlight-box" class="max-w-2xl w-full rounded-[2.4rem] p-6 sm:p-10 shadow-2xl border-4 border-white space-y-6 animate-pop-in">
+    <div id="spotlight-card-body" class="max-w-2xl w-full rounded-[2.4rem] p-6 sm:p-10 shadow-2xl border-4 border-white space-y-6 animate-pop-in">
       <!-- 동적 렌더링 -->
     </div>
   </div>
 
-  <!-- ==================== 모달 3: 학생용 탐구 이미지 크게 보기 모달 ==================== -->
-  <div id="student-zoom-modal" onclick="if(event.target===this) closeModal('student-zoom-modal')"
-    class="no-print fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm hidden items-center justify-center p-3 sm:p-6">
-    <div class="max-w-4xl w-full bg-white rounded-[2rem] p-4 sm:p-6 border-4 border-sky-200 space-y-3 animate-pop-in">
-      <div class="flex items-center justify-between">
-        <h3 class="font-display font-bold text-lg sm:text-xl text-slate-800">🔍 탐구 자료 자세히 살펴보기</h3>
-        <button onclick="closeModal('student-zoom-modal')" class="w-10 h-10 rounded-full bg-slate-100 hover:bg-rose-50 font-bold text-slate-700">✕</button>
-      </div>
-      <div class="rounded-2xl overflow-hidden bg-slate-100 flex items-center justify-center max-h-[75vh]">
-        <img id="student-zoom-img" src="" alt="탐구 자료 확대" class="max-h-[75vh] w-auto object-contain" />
-      </div>
-    </div>
-  </div>
-
-  <!-- ==================== 모달 4: 💡 수업 발문 팁 모달 ==================== -->
+  <!-- ==================== 모달 3: 💡 수업 발문 팁 모달 ==================== -->
   <div id="tips-modal" onclick="if(event.target===this) closeModal('tips-modal')"
     class="no-print fixed inset-0 z-50 bg-slate-900/55 backdrop-blur-sm hidden items-center justify-center p-4">
-    <div class="bg-[#FFFDF7] rounded-[2.2rem] shadow-2xl max-w-3xl w-full max-h-[88vh] flex flex-col overflow-hidden border-4 border-amber-200">
+    <div class="bg-[#FFFDF9] rounded-[2.2rem] shadow-2xl max-w-3xl w-full max-h-[88vh] flex flex-col overflow-hidden border-4 border-amber-200">
       <div class="px-6 py-4 bg-gradient-to-r from-amber-100 via-yellow-50 to-orange-100 border-b border-amber-200 flex items-center justify-between">
         <div class="flex items-center gap-2">
           <span class="text-2xl">💡</span>
-          <h2 class="font-display font-bold text-2xl text-slate-800">IB PYP See · Think · Wonder 수업 발문 가이드</h2>
+          <h2 class="font-display font-bold text-xl sm:text-2xl text-slate-800">See · Think · Wonder 수업 발문 가이드</h2>
         </div>
         <button onclick="closeModal('tips-modal')" class="w-10 h-10 rounded-full bg-white hover:bg-rose-50 font-bold text-slate-600 shadow-sm">✕</button>
       </div>
 
       <div class="p-5 sm:p-7 overflow-y-auto space-y-5 text-sm sm:text-base">
-        <div class="p-4 rounded-2xl bg-white border-2 border-amber-200/80 shadow-sm">
-          <div class="font-display text-lg text-amber-800 mb-1">🎯 핵심 수업 원리: ‘관찰(사실)’과 ‘추론(생각)’ 분리하기</div>
+        <div class="p-4 rounded-2xl bg-white border-2 border-amber-200 shadow-sm">
+          <div class="font-display text-lg text-amber-800 mb-1">🎯 수업 핵심 팁: ‘관찰(사실)’과 ‘추론(생각)’ 구분하기</div>
           <p class="text-slate-600 leading-relaxed break-keep">
-            학생들은 사진을 보자마자 <strong>“개미가 진딧물을 잡아먹으려고 해요!”</strong>처럼 추론(Think)부터 올리는 경우가 많습니다.
-            먼저 <strong>[👀 1단계: See만 열기]</strong>로 잠금한 뒤 <em>“눈으로 직접 보이는 색깔·모양·행동만 적어볼까요?”</em>라고 안내하면 관찰력이 크게 자랍니다.
+            처음에는 <strong>[👀 1단계: See(관찰)만 열기]</strong> 상태로 잠가두고, <em>“눈에 직접 보이는 색깔·모양·행동만 적어볼까요?”</em>라고 안내해 주세요. 관찰이 충분히 모인 뒤 <strong>2단계(Think)</strong>와 <strong>3단계(Wonder)</strong>를 차례대로 열어주면 사고의 깊이가 달라집니다.
           </p>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
           <div class="p-4 rounded-2xl bg-sky-50 border-2 border-sky-200 space-y-2">
-            <div class="font-display text-lg text-sky-800">👀 1단계: See (본 것)</div>
+            <div class="font-display text-lg text-sky-800">👀 1단계: See (관찰)</div>
             <ul class="text-xs sm:text-sm text-slate-700 space-y-1.5 list-disc pl-4">
               <li>“사진 속에서 눈에 보이는 색깔, 크기, 개수, 위치만 말해 볼까요?”</li>
-              <li>“4분할 부분 관찰 커튼을 하나씩 열면서 새로 발견한 것을 찾아보세요.”</li>
-              <li>“지금 적은 것은 눈으로 본 사실인가요, 내 추측인가요?”</li>
+              <li>“4분할 부분 관찰 커튼을 한 칸씩 열면서 새로 발견한 것을 찾아보세요.”</li>
             </ul>
           </div>
-
           <div class="p-4 rounded-2xl bg-emerald-50 border-2 border-emerald-200 space-y-2">
-            <div class="font-display text-lg text-emerald-800">💭 2단계: Think (생각한 것)</div>
+            <div class="font-display text-lg text-emerald-800">💭 2단계: Think (추론)</div>
             <ul class="text-xs sm:text-sm text-slate-700 space-y-1.5 list-disc pl-4">
               <li>“방금 본 것(See)을 근거로 어떤 일이 일어나고 있다고 생각하나요?”</li>
-              <li>“왜 그렇게 생각했나요? 그림 속 어떤 부분이 근거가 되었나요?”</li>
-              <li>“친구와 다르게 생각한 까닭은 무엇일까요?”</li>
+              <li>“그림 속 어떤 부분이 내 생각의 근거가 되었나요?”</li>
             </ul>
           </div>
-
           <div class="p-4 rounded-2xl bg-purple-50 border-2 border-purple-200 space-y-2">
-            <div class="font-display text-lg text-purple-800">❓ 3단계: Wonder (궁금한 것)</div>
+            <div class="font-display text-lg text-purple-800">❓ 3단계: Wonder (질문)</div>
             <ul class="text-xs sm:text-sm text-slate-700 space-y-1.5 list-disc pl-4">
-              <li>“이 장면을 보고 더 조사하거나 실험해 보고 싶은 점은 무엇인가요?”</li>
-              <li>“‘왜 ~할까요?’, ‘만약 ~한다면 어떻게 될까요?’로 질문을 만들어 보아요.”</li>
-              <li>“가장 탐구하고 싶은 질문에 ⭐ 핵심 질문을 눌러 다음 차시로 연결해요!”</li>
+              <li>“더 조사하거나 실험해 보고 싶은 점은 무엇인가요?”</li>
+              <li>“‘왜 ~할까요?’, ‘만약 ~한다면?’으로 질문을 만들어 보아요.”</li>
             </ul>
           </div>
         </div>
@@ -270,575 +233,437 @@
     </div>
   </div>
 
-  <!-- ==================== 모달 5: 🚀 Vercel 배포 시 실시간 연동 안내 모달 ==================== -->
-  <div id="deploy-guide-modal" onclick="if(event.target===this) closeModal('deploy-guide-modal')"
-    class="no-print fixed inset-0 z-50 bg-slate-900/55 backdrop-blur-sm hidden items-center justify-center p-4">
-    <div class="bg-[#FFFDF7] rounded-[2.2rem] shadow-2xl max-w-2xl w-full max-h-[88vh] flex flex-col overflow-hidden border-4 border-emerald-200">
-      <div class="px-6 py-4 bg-gradient-to-r from-emerald-100 via-teal-50 to-sky-100 border-b border-emerald-200 flex items-center justify-between">
-        <div class="flex items-center gap-2">
-          <span class="text-2xl">🚀</span>
-          <h2 class="font-display font-bold text-xl sm:text-2xl text-slate-800">GitHub + Vercel 배포 시 실시간 연동 안내</h2>
-        </div>
-        <button onclick="closeModal('deploy-guide-modal')" class="w-10 h-10 rounded-full bg-white hover:bg-rose-50 font-bold text-slate-600 shadow-sm">✕</button>
-      </div>
-
-      <div class="p-5 sm:p-6 overflow-y-auto space-y-4 text-sm text-slate-700 leading-relaxed">
-        <div class="p-4 rounded-2xl bg-white border-2 border-emerald-200 space-y-1.5">
-          <div class="font-display text-base sm:text-lg text-emerald-800">1. 현재 환경(미리보기)에서는 자동 연동됩니다!</div>
-          <p class="text-xs sm:text-sm text-slate-600">
-            이 환경에서는 내장 실시간 클라우드 데이터베이스가 자동으로 연결되어 즉시 다중 기기 동기화가 작동합니다. (설정 키가 없는 로컬 파일 실행 시에는 같은 브라우저 탭 간 자동 동기화 모드로 전환됩니다.)
-          </p>
-        </div>
-
-        <div class="p-4 rounded-2xl bg-white border-2 border-sky-200 space-y-2">
-          <div class="font-display text-base sm:text-lg text-sky-800">2. 개인 GitHub + Vercel 배포 후 전 교실 태블릿 동시 접속 방법</div>
-          <ol class="list-decimal pl-5 space-y-1.5 text-xs sm:text-sm text-slate-600">
-            <li><a href="https://console.firebase.google.com/" target="_blank" class="text-sky-600 underline font-bold">Firebase 콘솔</a>에서 무료(Spark 요금제) 프로젝트를 생성합니다.</li>
-            <li><strong>Build → Firestore Database</strong>를 만들고, <strong>Authentication → Sign-in method</strong>에서 <strong>익명(Anonymous)</strong> 로그인을 사용 설정합니다.</li>
-            <li>프로젝트 설정(⚙️) → <strong>내 앱(웹 &lt;/&gt;)</strong> 등록 후 나오는 <code>firebaseConfig</code> 객체를 복사합니다.</li>
-            <li>이 HTML 파일 상단 스크립트의 <code>CUSTOM_FIREBASE_CONFIG</code> 자리에 붙여넣고 GitHub에 푸시하면 Vercel에서 바로 실시간 동기화가 작동합니다!</li>
-          </ol>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==================== 모달 6: 탐구 자료 샘플 / 초기화 모달 ==================== -->
-  <div id="sample-modal" onclick="if(event.target===this) closeModal('sample-modal')"
+  <!-- ==================== 모달 4: 샘플 자료 & 이미지 URL 선택 모달 ==================== -->
+  <div id="material-modal" onclick="if(event.target===this) closeModal('material-modal')"
     class="no-print fixed inset-0 z-50 bg-slate-900/55 backdrop-blur-sm hidden items-center justify-center p-4">
     <div class="bg-white rounded-[2.2rem] shadow-2xl max-w-xl w-full p-6 border-4 border-sky-100 space-y-5">
       <div class="flex items-center justify-between">
-        <h2 class="font-display font-bold text-2xl text-slate-800">🎨 탐구 자료 샘플 / 보드 초기화</h2>
-        <button onclick="closeModal('sample-modal')" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 font-bold text-slate-600">✕</button>
+        <h2 class="font-display font-bold text-xl sm:text-2xl text-slate-800">🎨 탐구 자료 샘플 선택 & 이미지 URL</h2>
+        <button onclick="closeModal('material-modal')" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 font-bold text-slate-600">✕</button>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="sample-list-grid">
-        <!-- JS로 채움 -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <button type="button" onclick="applySampleMaterial(0)"
+          class="btn-clay p-3.5 rounded-2xl bg-amber-50 hover:bg-amber-100 border-2 border-amber-200 text-left space-y-1">
+          <div class="text-2xl">🏮</div>
+          <div class="font-display text-base text-slate-800">조선 시대 저잣거리 풍경</div>
+          <div class="text-[11px] text-slate-500">옛 사람들의 생활 모습 관찰하기</div>
+        </button>
+
+        <button type="button" onclick="applySampleMaterial(1)"
+          class="btn-clay p-3.5 rounded-2xl bg-emerald-50 hover:bg-emerald-100 border-2 border-emerald-200 text-left space-y-1">
+          <div class="text-2xl">🌿</div>
+          <div class="font-display text-base text-slate-800">신비한 숲속 생태계</div>
+          <div class="text-[11px] text-slate-500">생물과 환경의 상호작용 살피기</div>
+        </button>
+
+        <button type="button" onclick="applySampleMaterial(2)"
+          class="btn-clay p-3.5 rounded-2xl bg-sky-50 hover:bg-sky-100 border-2 border-sky-200 text-left space-y-1">
+          <div class="text-2xl">🚀</div>
+          <div class="font-display text-base text-slate-800">미래 도시 상상도</div>
+          <div class="text-[11px] text-slate-500">미래 기술과 생활 변화 탐구하기</div>
+        </button>
       </div>
 
-      <div class="pt-3 border-t border-slate-100 flex flex-wrap gap-2 justify-end">
-        <button type="button" onclick="clearAllCardsInRoom()"
-          class="btn-clay px-4 py-2.5 rounded-2xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-display text-sm">
-          🧹 생각 카드만 모두 비우기
-        </button>
-        <button type="button" onclick="closeModal('sample-modal')"
-          class="btn-clay px-5 py-2.5 rounded-2xl bg-slate-200 hover:bg-slate-300 text-slate-700 font-display text-sm">
-          닫기
-        </button>
+      <div class="pt-3 border-t border-slate-100 space-y-2">
+        <label class="block font-display text-sm text-slate-700">🔗 외부 이미지 주소(URL) 직접 넣기</label>
+        <div class="flex gap-2">
+          <input id="custom-image-url-input" type="url" placeholder="https://example.com/photo.jpg"
+            onkeydown="if(event.key==='Enter') applyCustomImageUrl()"
+            class="flex-1 px-3.5 py-2.5 rounded-2xl bg-slate-50 border-2 border-sky-200 focus:border-sky-400 outline-none text-sm" />
+          <button type="button" onclick="applyCustomImageUrl()"
+            class="btn-clay px-5 py-2.5 rounded-2xl bg-sky-500 text-white font-display text-sm shadow">
+            적용
+          </button>
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- ==================== 모달 7: 이미지 URL 입력 모달 (prompt 대체) ==================== -->
-  <div id="url-modal" onclick="if(event.target===this) closeModal('url-modal')"
-    class="no-print fixed inset-0 z-50 bg-slate-900/55 backdrop-blur-sm hidden items-center justify-center p-4">
-    <div class="bg-white rounded-[2.2rem] shadow-2xl max-w-md w-full p-6 border-4 border-sky-100 space-y-4">
-      <h3 class="font-display font-bold text-xl text-slate-800">🔗 탐구 이미지 주소(URL) 붙여넣기</h3>
-      <input id="stimulus-url-input" type="url" placeholder="https://example.com/image.jpg"
-        onkeydown="if(event.key==='Enter') applyStimulusUrl()"
-        class="w-full px-4 py-3 rounded-2xl bg-slate-50 border-2 border-sky-200 focus:border-sky-400 outline-none text-sm" />
-      <div class="flex gap-2 justify-end">
-        <button type="button" onclick="closeModal('url-modal')" class="btn-clay px-4 py-2.5 rounded-2xl bg-slate-100 text-slate-600 font-bold text-sm">취소</button>
-        <button type="button" onclick="applyStimulusUrl()" class="btn-clay px-5 py-2.5 rounded-2xl bg-sky-500 text-white font-display text-sm shadow">적용하기</button>
+  <!-- ==================== 모달 5: 커스텀 확인 모달 (confirm/alert 대체) ==================== -->
+  <div id="confirm-modal" class="no-print fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="bg-white rounded-[2rem] shadow-2xl max-w-sm w-full p-6 text-center border-4 border-rose-100 space-y-4">
+      <div class="text-4xl">🧹</div>
+      <h3 id="confirm-title" class="font-display font-bold text-xl text-slate-800">확인해 주세요</h3>
+      <p id="confirm-desc" class="text-sm text-slate-500 leading-relaxed"></p>
+      <div class="flex gap-2.5 pt-1">
+        <button onclick="resolveConfirm(false)" class="btn-clay flex-1 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 font-bold text-sm text-slate-700">취소</button>
+        <button onclick="resolveConfirm(true)" class="btn-clay flex-1 py-3 rounded-2xl bg-rose-500 hover:bg-rose-600 font-bold text-sm text-white shadow-md">확인</button>
       </div>
     </div>
   </div>
 
-  <!-- ==================== 메인 스크립트 (Firebase Firestore 실시간 동기화 + 로컬 폴백) ==================== -->
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-    import {
-      getFirestore, doc, setDoc, getDoc, updateDoc, deleteDoc,
-      onSnapshot, collection
-    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
-
+  <script>
     /* =========================================================================
-       [배포용 설정] 개인 GitHub + Vercel 배포 시 아래에 본인 Firebase 설정을 넣으세요!
+       1. Firebase Realtime Database 초기화 (제공된 정확한 설정값)
        ========================================================================= */
-    const CUSTOM_FIREBASE_CONFIG = {
-      // apiKey: "YOUR_API_KEY",
-      // authDomain: "YOUR_PROJECT.firebaseapp.com",
-      // projectId: "YOUR_PROJECT_ID",
-      // storageBucket: "YOUR_PROJECT.appspot.com",
-      // messagingSenderId: "YOUR_SENDER_ID",
-      // appId: "YOUR_APP_ID"
+    const firebaseConfig = {
+      apiKey: "AIzaSyBXTTATzNnQSC_NEoWOd3zX0r_rsIIwmXk",
+      authDomain: "stwboard.firebaseapp.com",
+      databaseURL: "https://stwboard-default-rtdb.firebaseio.com",
+      projectId: "stwboard",
+      storageBucket: "stwboard.firebasestorage.app",
+      messagingSenderId: "475386386185",
+      appId: "1:475386386185:web:4b6685c92280027bca25d8",
+      measurementId: "G-XSSWM2D2MT"
     };
 
-    const appId = typeof __app_id !== 'undefined' ? __app_id : 'heungbu-stw-board';
+    let db = null;
+    let isFirebaseConnected = false;
 
-    function resolveFirebaseConfig() {
-      if (typeof __firebase_config !== 'undefined' && __firebase_config) {
-        try {
-          return JSON.parse(__firebase_config);
-        } catch (e) {}
+    try {
+      if (typeof firebase !== 'undefined') {
+        if (!firebase.apps.length) {
+          firebase.initializeApp(firebaseConfig);
+        }
+        db = firebase.database();
+
+        // 실시간 연결 상태 감지 (.info/connected)
+        db.ref('.info/connected').on('value', (snap) => {
+          isFirebaseConnected = !!snap.val();
+          updateConnectionStatusUI();
+        });
       }
-      if (CUSTOM_FIREBASE_CONFIG && CUSTOM_FIREBASE_CONFIG.apiKey && CUSTOM_FIREBASE_CONFIG.projectId) {
-        return CUSTOM_FIREBASE_CONFIG;
+    } catch (err) {
+      console.warn('Firebase 초기화 오류 (로컬 백업 모드로 동작):', err);
+      isFirebaseConnected = false;
+    }
+
+    function updateConnectionStatusUI() {
+      const pill = document.getElementById('conn-status-pill');
+      if (!pill) return;
+      if (isFirebaseConnected) {
+        pill.className = 'px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 font-bold text-xs flex items-center gap-1.5 shadow-sm';
+        pill.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span><span>🟢 실시간 서버 연결됨</span>`;
+      } else {
+        pill.className = 'px-3 py-1.5 rounded-full bg-amber-50 border border-amber-200 text-amber-800 font-bold text-xs flex items-center gap-1.5 shadow-sm';
+        pill.innerHTML = `<span>🟡 연결 확인 중 / 로컬 백업</span>`;
       }
-      return null;
     }
 
     /* =========================================================================
-       1. 상수 및 탐구 샘플 데이터
+       2. 상수 & 3종 교육용 내장 탐구 샘플 일러스트 생성기
        ========================================================================= */
-    const STAGE_MODES = [
-      { id: 'see',    label: '👀 1단계: See만 열기', stepNum: 1 },
-      { id: 'think',  label: '💭 2단계: Think까지 열기', stepNum: 2 },
-      { id: 'wonder', label: '❓ 3단계: Wonder까지 열기', stepNum: 3 },
-      { id: 'all',    label: '🌈 전체 공개', stepNum: 4 }
+    const STAGE_BUTTONS = [
+      { stage: 1, label: '👀 1단계: See(관찰)만 열기' },
+      { stage: 2, label: '💭 2단계: Think(추론)까지 열기' },
+      { stage: 3, label: '❓ 3단계: Wonder(질문)까지 열기' },
+      { stage: 4, label: '🌈 전체 공개' }
     ];
 
     const COLUMNS = [
       {
         key: 'see',
-        title: '👀 See (본 것 · 관찰)',
-        shortTitle: '👀 See 본 것',
-        subtitle: '눈으로 직접 보이는 사실만 말해요',
-        prompt: '사진 속에서 어떤 색깔, 모양, 움직임, 사물이 보이나요?',
-        bg: 'bg-sky-50/90',
+        stageReq: 1,
+        title: '👀 See · 무엇이 보이나요?',
+        shortTitle: '👀 See (관찰)',
+        subtitle: '눈으로 직접 보이는 사실만 적어요',
+        prompt: '그림 속에서 어떤 색깔, 모양, 인물, 사물이 보이나요?',
+        bg: 'bg-[#E0F2FE]/85',
         border: 'border-sky-300',
-        headerBg: 'bg-gradient-to-r from-sky-400 to-blue-500',
+        headerBg: 'bg-gradient-to-r from-[#38BDF8] to-[#0284C7]',
         badgeBg: 'bg-sky-100 text-sky-800',
         spotlightBg: 'bg-gradient-to-br from-sky-50 via-white to-blue-100',
-        hex: '#0EA5E9',
+        hex: '#0284C7',
         lightHex: '#F0F9FF',
         borderHex: '#7DD3FC',
         starters: [
           '내 눈에는 ~이/가 보입니다.',
-          '~한 색깔과 모양이 보입니다.',
+          '~한 모습이 눈에 띕니다.',
           '자세히 보니 ~이/가 있습니다.'
         ]
       },
       {
         key: 'think',
-        title: '💭 Think (생각한 것 · 추론)',
-        shortTitle: '💭 Think 생각한 것',
-        subtitle: '본 것을 바탕으로 이유와 상황을 추론해요',
+        stageReq: 2,
+        title: '💭 Think · 어떤 생각이 드나요?',
+        shortTitle: '💭 Think (추론)',
+        subtitle: '본 것을 근거로 이유와 상황을 추론해요',
         prompt: '왜 이런 모습일까요? 어떤 일이 일어나고 있다고 생각하나요?',
-        bg: 'bg-emerald-50/90',
+        bg: 'bg-[#DCFCE7]/85',
         border: 'border-emerald-300',
-        headerBg: 'bg-gradient-to-r from-emerald-400 to-teal-500',
+        headerBg: 'bg-gradient-to-r from-[#34D399] to-[#059669]',
         badgeBg: 'bg-emerald-100 text-emerald-900',
         spotlightBg: 'bg-gradient-to-br from-emerald-50 via-white to-teal-100',
-        hex: '#10B981',
+        hex: '#059669',
         lightHex: '#ECFDF5',
         borderHex: '#6EE7B7',
         starters: [
-          '나는 ~라고 생각합니다. 왜냐하면...',
-          '아마 ~일 것 같습니다.',
-          '이것은 ~을 뜻하는 것 같습니다.'
+          '~라는 생각이 듭니다. 왜냐하면 ~',
+          '아마도 ~일 것 같습니다.',
+          '이것은 ~을 나타내는 것 같습니다.'
         ]
       },
       {
         key: 'wonder',
-        title: '❓ Wonder (궁금한 것 · 탐구 질문)',
-        shortTitle: '❓ Wonder 궁금한 것',
+        stageReq: 3,
+        title: '❓ Wonder · 무엇이 궁금한가요?',
+        shortTitle: '❓ Wonder (질문)',
         subtitle: '더 알아보고 싶은 탐구 질문을 만들어요',
         prompt: '이 장면을 보고 새롭게 떠오른 호기심이나 질문은 무엇인가요?',
         bg: 'bg-purple-50/90',
         border: 'border-purple-300',
-        headerBg: 'bg-gradient-to-r from-rose-400 via-pink-400 to-purple-500',
+        headerBg: 'bg-gradient-to-r from-[#FF8A80] via-pink-400 to-purple-500',
         badgeBg: 'bg-purple-100 text-purple-900',
         spotlightBg: 'bg-gradient-to-br from-rose-50 via-white to-purple-100',
-        hex: '#A855F7',
+        hex: '#9333EA',
         lightHex: '#FAF5FF',
         borderHex: '#D8B4FE',
         starters: [
           '왜 ~할까요?',
-          '만약 ~라면 어떻게 될까요?',
-          '~은 어떻게 이루어졌을까요?'
+          '만약 ~한다면 어떻게 될까요?',
+          '~은 어떻게 만들어졌을까요?'
         ]
       }
     ];
 
-    const NOTE_COLORS = [
-      { id: 'sky',     name: '하늘색', icon: '🩵', bg: 'bg-sky-50 border-sky-200',     pill: 'bg-sky-400' },
-      { id: 'mint',    name: '민트색', icon: '💚', bg: 'bg-emerald-50 border-emerald-200', pill: 'bg-emerald-400' },
-      { id: 'pink',    name: '분홍색', icon: '🩷', bg: 'bg-rose-50 border-rose-200',   pill: 'bg-rose-400' },
-      { id: 'cream',   name: '노랑색', icon: '💛', bg: 'bg-amber-50 border-amber-200', pill: 'bg-amber-400' },
-      { id: 'lavender',name: '보라색', icon: '💜', bg: 'bg-purple-50 border-purple-200', pill: 'bg-purple-400' }
+    const STICKY_COLORS = [
+      { id: 'yellow',   name: '버터노랑', icon: '💛', cardCls: 'bg-[#FEF9C3] border-amber-300' },
+      { id: 'pink',     name: '코랄핑크', icon: '🩷', cardCls: 'bg-[#FFE4E6] border-rose-300' },
+      { id: 'skyblue',  name: '스카이',   icon: '🩵', cardCls: 'bg-[#E0F2FE] border-sky-300' },
+      { id: 'mint',     name: '민트',     icon: '💚', cardCls: 'bg-[#DCFCE7] border-emerald-300' },
+      { id: 'lavender', name: '라벤더',   icon: '💜', cardCls: 'bg-[#F3E8FF] border-purple-300' }
     ];
 
-    function buildSampleIllustration(type) {
+    function buildEducationalSampleDataUrl(index) {
       const canvas = document.createElement('canvas');
       canvas.width = 760;
-      canvas.height = 500;
+      canvas.height = 480;
       const ctx = canvas.getContext('2d');
 
-      if (type === 'ant_aphid') {
-        const sky = ctx.createLinearGradient(0, 0, 0, 500);
-        sky.addColorStop(0, '#E0F2FE');
-        sky.addColorStop(1, '#DCFCE7');
+      if (index === 0) {
+        // 1. 조선 시대 저잣거리 풍경
+        const sky = ctx.createLinearGradient(0, 0, 0, 480);
+        sky.addColorStop(0, '#FEF3C7');
+        sky.addColorStop(1, '#FDE68A');
         ctx.fillStyle = sky;
-        ctx.fillRect(0, 0, 760, 500);
+        ctx.fillRect(0, 0, 760, 480);
 
-        ctx.fillStyle = 'rgba(253, 224, 71, 0.45)';
-        ctx.beginPath(); ctx.arc(110, 90, 65, 0, Math.PI * 2); ctx.fill();
+        // 기와집 지붕
+        ctx.fillStyle = '#475569';
+        ctx.beginPath();
+        ctx.moveTo(40, 210);
+        ctx.quadraticCurveTo(190, 140, 340, 210);
+        ctx.lineTo(310, 235);
+        ctx.lineTo(70, 235);
+        ctx.closePath();
+        ctx.fill();
 
-        ctx.strokeStyle = '#16A34A'; ctx.lineWidth = 22; ctx.lineCap = 'round';
-        ctx.beginPath(); ctx.moveTo(60, 420); ctx.quadraticCurveTo(360, 250, 700, 225); ctx.stroke();
+        ctx.fillStyle = '#FFFBEB';
+        ctx.fillRect(85, 235, 210, 145);
+        ctx.fillStyle = '#92400E';
+        ctx.fillRect(140, 275, 95, 105);
 
-        ctx.fillStyle = '#22C55E';
-        ctx.beginPath(); ctx.ellipse(210, 280, 95, 42, -0.45, 0, Math.PI * 2); ctx.fill();
-        ctx.beginPath(); ctx.ellipse(545, 320, 102, 46, 0.35, 0, Math.PI * 2); ctx.fill();
+        // 바닥 길
+        ctx.fillStyle = '#E7E5E4';
+        ctx.fillRect(0, 380, 760, 100);
 
-        [{ x: 430, y: 230 }, { x: 490, y: 218 }, { x: 545, y: 208 }].forEach(a => {
-          ctx.fillStyle = '#A3E635';
-          ctx.beginPath(); ctx.ellipse(a.x, a.y, 22, 17, 0, 0, Math.PI * 2); ctx.fill();
-          ctx.strokeStyle = '#4D7C0F'; ctx.lineWidth = 2.5; ctx.stroke();
-          ctx.fillStyle = '#FEF08A';
-          ctx.beginPath(); ctx.arc(a.x + 20, a.y - 10, 7, 0, Math.PI * 2); ctx.fill();
+        // 장터 좌판과 옹기 항아리
+        ctx.fillStyle = '#B45309';
+        ctx.fillRect(410, 315, 250, 22);
+        ctx.fillRect(430, 337, 16, 45);
+        ctx.fillRect(625, 337, 16, 45);
+
+        [455, 515, 575].forEach((cx, i) => {
+          ctx.fillStyle = i % 2 === 0 ? '#78350F' : '#9A3412';
+          ctx.beginPath();
+          ctx.ellipse(cx, 294, 22, 24, 0, 0, Math.PI * 2);
+          ctx.fill();
         });
 
+        // 갓을 쓴 선비와 보부상
+        ctx.fillStyle = '#38BDF8';
+        ctx.beginPath(); ctx.roundRect(330, 275, 42, 85, 14); ctx.fill();
+        ctx.fillStyle = '#FDBA74';
+        ctx.beginPath(); ctx.arc(351, 255, 16, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#1E293B';
+        ctx.fillRect(325, 236, 52, 6);
+        ctx.fillRect(339, 220, 24, 16);
+      } else if (index === 1) {
+        // 2. 신비한 숲속 생태계
+        const bg = ctx.createLinearGradient(0, 0, 0, 480);
+        bg.addColorStop(0, '#DCFCE7');
+        bg.addColorStop(1, '#A7F3D0');
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, 760, 480);
+
+        // 햇살 줄기
+        ctx.fillStyle = 'rgba(254, 240, 138, 0.45)';
+        ctx.beginPath();
+        ctx.moveTo(120, 0); ctx.lineTo(260, 0); ctx.lineTo(440, 480); ctx.lineTo(220, 480);
+        ctx.closePath();
+        ctx.fill();
+
+        // 큰 나무 줄기 & 나뭇잎
         ctx.fillStyle = '#78350F';
-        ctx.beginPath(); ctx.ellipse(280, 270, 27, 19, -0.2, 0, Math.PI * 2); ctx.fill();
-        ctx.beginPath(); ctx.ellipse(328, 258, 17, 13, -0.2, 0, Math.PI * 2); ctx.fill();
-        ctx.beginPath(); ctx.ellipse(365, 246, 19, 16, -0.1, 0, Math.PI * 2); ctx.fill();
-        ctx.strokeStyle = '#78350F'; ctx.lineWidth = 3.5;
-        ctx.beginPath(); ctx.moveTo(380, 238); ctx.quadraticCurveTo(405, 222, 415, 229); ctx.stroke();
-      } else if (type === 'melting_clock') {
-        const bg = ctx.createLinearGradient(0, 0, 0, 500);
-        bg.addColorStop(0, '#FEF3C7'); bg.addColorStop(1, '#FDBA74');
-        ctx.fillStyle = bg; ctx.fillRect(0, 0, 760, 500);
-        ctx.fillStyle = '#38BDF8'; ctx.fillRect(0, 265, 760, 68);
-        ctx.fillStyle = '#F59E0B'; ctx.fillRect(0, 333, 760, 167);
-        ctx.fillStyle = '#92400E'; ctx.fillRect(110, 180, 205, 190);
-        ctx.strokeStyle = '#78350F'; ctx.lineWidth = 14; ctx.lineCap = 'round';
-        ctx.beginPath(); ctx.moveTo(212, 185); ctx.lineTo(212, 95); ctx.lineTo(350, 95); ctx.stroke();
-        ctx.fillStyle = '#FFFFFF'; ctx.strokeStyle = '#0284C7'; ctx.lineWidth = 8;
-        ctx.beginPath(); ctx.ellipse(295, 150, 36, 56, 0.1, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = '#FFFBEB'; ctx.strokeStyle = '#E11D48'; ctx.lineWidth = 8;
-        ctx.beginPath(); ctx.ellipse(212, 365, 68, 38, 0.15, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-      } else if (type === 'leaning_tower') {
-        ctx.fillStyle = '#DBEAFE'; ctx.fillRect(0, 0, 760, 500);
-        ctx.fillStyle = '#86EFAC'; ctx.fillRect(0, 390, 760, 110);
-        ctx.save(); ctx.translate(355, 398); ctx.rotate(0.19);
-        for (let f = 0; f < 5; f++) {
-          const w = 118 - f * 6;
-          ctx.fillStyle = f % 2 === 0 ? '#FFFFFF' : '#F1F5F9';
-          ctx.strokeStyle = '#94A3B8'; ctx.lineWidth = 3;
-          ctx.beginPath(); ctx.roundRect(-w / 2, -70 * (f + 1), w, 65, 8); ctx.fill(); ctx.stroke();
-        }
-        ctx.restore();
-        ctx.fillStyle = '#FB7185'; ctx.beginPath(); ctx.roundRect(518, 315, 38, 55, 12); ctx.fill();
-        ctx.fillStyle = '#FDBA74'; ctx.beginPath(); ctx.arc(537, 296, 17, 0, Math.PI * 2); ctx.fill();
-        ctx.strokeStyle = '#FDBA74'; ctx.lineWidth = 11; ctx.lineCap = 'round';
-        ctx.beginPath(); ctx.moveTo(520, 328); ctx.lineTo(465, 300); ctx.stroke();
+        ctx.fillRect(85, 130, 58, 280);
+        ctx.fillStyle = '#16A34A';
+        ctx.beginPath(); ctx.arc(115, 130, 95, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(200, 155, 70, 0, Math.PI * 2); ctx.fill();
+
+        // 숲속 연못
+        ctx.fillStyle = '#38BDF8';
+        ctx.beginPath(); ctx.ellipse(520, 395, 175, 46, 0, 0, Math.PI * 2); ctx.fill();
+
+        // 버섯과 다람쥐, 나비
+        ctx.fillStyle = '#FB7185';
+        ctx.beginPath(); ctx.arc(285, 360, 28, Math.PI, 0); ctx.fill();
+        ctx.fillStyle = '#FFFBEB';
+        ctx.fillRect(277, 360, 16, 28);
+
+        ctx.fillStyle = '#FACC15';
+        ctx.beginPath(); ctx.ellipse(470, 210, 14, 20, -0.3, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.ellipse(492, 210, 14, 20, 0.3, 0, Math.PI * 2); ctx.fill();
       } else {
-        ctx.fillStyle = '#BAE6FD'; ctx.fillRect(0, 0, 760, 360);
-        ['#F87171', '#FB923C', '#FACC15', '#4ADE80', '#38BDF8', '#818CF8'].forEach((col, i) => {
-          ctx.strokeStyle = col; ctx.lineWidth = 13;
-          ctx.beginPath(); ctx.arc(380, 360, 265 - i * 13, Math.PI, 0); ctx.stroke();
+        // 3. 미래 도시 상상도
+        const sky = ctx.createLinearGradient(0, 0, 0, 480);
+        sky.addColorStop(0, '#E0F2FE');
+        sky.addColorStop(1, '#DDD6FE');
+        ctx.fillStyle = sky;
+        ctx.fillRect(0, 0, 760, 480);
+
+        // 구름 위 친환경 빌딩들
+        const towers = [
+          { x: 110, y: 150, w: 90, h: 250, col: '#7DD3FC' },
+          { x: 230, y: 105, w: 110, h: 295, col: '#93C5FD' },
+          { x: 375, y: 135, w: 95, h: 265, col: '#A5B4FC' },
+          { x: 505, y: 170, w: 105, h: 230, col: '#6EE7B7' }
+        ];
+        towers.forEach(t => {
+          ctx.fillStyle = t.col;
+          ctx.beginPath(); ctx.roundRect(t.x, t.y, t.w, t.h, 22); ctx.fill();
+          ctx.fillStyle = '#34D399';
+          ctx.beginPath(); ctx.arc(t.x + t.w / 2, t.y, 26, Math.PI, 0); ctx.fill();
         });
-        ctx.fillStyle = '#A7F3D0'; ctx.fillRect(0, 360, 760, 140);
-        ctx.fillStyle = '#7DD3FC'; ctx.beginPath(); ctx.ellipse(380, 428, 195, 45, 0, 0, Math.PI * 2); ctx.fill();
+
+        // 하늘 모노레일 & 드론 택시
+        ctx.strokeStyle = '#FFFFFF';
+        ctx.lineWidth = 8;
+        ctx.beginPath();
+        ctx.moveTo(40, 265); ctx.quadraticCurveTo(380, 220, 720, 275);
+        ctx.stroke();
+
+        ctx.fillStyle = '#FB7185';
+        ctx.beginPath(); ctx.roundRect(330, 212, 76, 30, 15); ctx.fill();
+
+        ctx.fillStyle = '#86EFAC';
+        ctx.fillRect(0, 395, 760, 85);
       }
+
       return canvas.toDataURL('image/jpeg', 0.72);
     }
 
-    const SAMPLES = [
-      { title: '🐜 개미와 진딧물의 만남', type: 'ant_aphid', desc: '줄기 위에서 개미와 진딧물이 만났어요. 무엇이 보이고 어떤 일이 일어나고 있을까요?' },
-      { title: '⏰ 이상한 시계가 있는 풍경', type: 'melting_clock', desc: '사막 풍경 속 시계들이 독특한 모양으로 놓여 있어요. 자세히 관찰해 보아요!' },
-      { title: '🏛️ 기울어진 탑과 사람들', type: 'leaning_tower', desc: '하얀 탑과 그 앞의 사람을 자세히 살펴보세요. 어떤 장면이 보이나요?' },
-      { title: '🌈 비 온 뒤 무지개와 물웅덩이', type: 'rainbow', desc: '하늘과 땅 위의 물웅덩이를 함께 관찰하면서 떠오르는 생각을 나누어 보아요!' }
+    const SAMPLE_MATERIALS = [
+      { title: '🏮 조선 시대 저잣거리 풍경', index: 0 },
+      { title: '🌿 신비한 숲속 생태계', index: 1 },
+      { title: '🚀 미래 도시 상상도', index: 2 }
     ];
 
     /* =========================================================================
-       2. 실시간 동기화 백엔드 추상화 (Firebase Firestore + 로컬 BroadcastChannel 폴백)
+       3. 애플리케이션 상태 & 실시간 구독 관리
        ========================================================================= */
-    const RealtimeBackend = {
-      mode: 'local', // 'firebase' | 'local'
-      db: null,
-      auth: null,
-      user: null,
-      unsubs: [],
-      bc: null,
-
-      async init() {
-        const firebaseConfig = {
-  apiKey: "AIzaSyBXTTATzNnQSC_NEoWOd3zX0r_rsIIwmXk",
-  authDomain: "stwboard.firebaseapp.com",
-  databaseURL: "https://stwboard-default-rtdb.firebaseio.com",
-  projectId: "stwboard",
-  storageBucket: "stwboard.firebasestorage.app",
-  messagingSenderId: "475386386185",
-  appId: "1:475386386185:web:4b6685c92280027bca25d8",
-  measurementId: "G-XSSWM2D2MT"
-};
-
-        if (cfg) {
-          try {
-            const app = initializeApp(cfg);
-            this.auth = getAuth(app);
-            this.db = getFirestore(app);
-
-            if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-              const cred = await signInWithCustomToken(this.auth, __initial_auth_token);
-              this.user = cred.user;
-            } else {
-              const cred = await signInAnonymously(this.auth);
-              this.user = cred.user;
-            }
-            this.mode = 'firebase';
-            return;
-          } catch (err) {
-            console.warn('Firebase 초기화 실패, 로컬 실시간 폴백 모드로 전환합니다:', err);
-          }
-        }
-
-        // 로컬 폴백 (같은 브라우저 탭 간 BroadcastChannel + localStorage 동기화)
-        this.mode = 'local';
-        this.user = { uid: 'local-' + Math.random().toString(36).slice(2, 9) };
-        if ('BroadcastChannel' in window) {
-          this.bc = new BroadcastChannel('heungbu_stw_sync');
-          this.bc.onmessage = (ev) => {
-            if (ev.data && ev.data.roomCode === appState.roomCode) {
-              this.loadLocalRoomSnapshot(appState.roomCode);
-            }
-          };
-        }
-        window.addEventListener('storage', (e) => {
-          if (e.key && appState.roomCode && e.key.includes(appState.roomCode)) {
-            this.loadLocalRoomSnapshot(appState.roomCode);
-          }
-        });
-      },
-
-      clearListeners() {
-        this.unsubs.forEach(fn => { try { fn(); } catch (e) {} });
-        this.unsubs = [];
-      },
-
-      // Firestore 경로 헬퍼 (RULE 1 준수: /artifacts/{appId}/public/data/{collectionName})
-      roomDocRef(roomCode) {
-        return doc(this.db, 'artifacts', appId, 'public', 'data', `stw_room_${roomCode}`, 'meta');
-      },
-      cardsColRef(roomCode) {
-        return collection(this.db, 'artifacts', appId, 'public', 'data', `stw_cards_${roomCode}`);
-      },
-      cardDocRef(roomCode, cardId) {
-        return doc(this.db, 'artifacts', appId, 'public', 'data', `stw_cards_${roomCode}`, cardId);
-      },
-      presenceColRef(roomCode) {
-        return collection(this.db, 'artifacts', appId, 'public', 'data', `stw_users_${roomCode}`);
-      },
-      presenceDocRef(roomCode, uid) {
-        return doc(this.db, 'artifacts', appId, 'public', 'data', `stw_users_${roomCode}`, uid);
-      },
-
-      /* 로컬 폴백 저장/불러오기 */
-      localKey(roomCode) {
-        return `stw_local_room_${roomCode}`;
-      },
-      saveLocalRoom(roomCode, roomData, cardsList, usersList) {
-        try {
-          const payload = { room: roomData, cards: cardsList, users: usersList, updatedAt: Date.now() };
-          localStorage.setItem(this.localKey(roomCode), JSON.stringify(payload));
-          if (this.bc) this.bc.postMessage({ roomCode });
-        } catch (e) {}
-      },
-      loadLocalRoomSnapshot(roomCode) {
-        try {
-          const raw = localStorage.getItem(this.localKey(roomCode));
-          if (!raw) return false;
-          const parsed = JSON.parse(raw);
-          if (parsed.room) appState.room = { ...appState.room, ...parsed.room };
-          if (Array.isArray(parsed.cards)) appState.cards = parsed.cards;
-          if (Array.isArray(parsed.users)) appState.connectedStudents = parsed.users;
-          renderApp();
-          return true;
-        } catch (e) {
-          return false;
-        }
-      },
-
-      /* 방 생성 (교사용) */
-      async createRoom(roomCode, initialRoomData) {
-        if (this.mode === 'firebase') {
-          if (!this.user) return;
-          await setDoc(this.roomDocRef(roomCode), initialRoomData);
-        } else {
-          this.saveLocalRoom(roomCode, initialRoomData, [], []);
-        }
-      },
-
-      /* 방 존재 확인 및 입장 (학생용) */
-      async checkRoomExists(roomCode) {
-        if (this.mode === 'firebase') {
-          if (!this.user) return false;
-          const snap = await getDoc(this.roomDocRef(roomCode));
-          return snap.exists();
-        } else {
-          return !!localStorage.getItem(this.localKey(roomCode));
-        }
-      },
-
-      /* 방 상태 업데이트 */
-      async updateRoom(roomCode, partialData) {
-        if (this.mode === 'firebase') {
-          if (!this.user) return;
-          await updateDoc(this.roomDocRef(roomCode), partialData);
-        } else {
-          appState.room = { ...appState.room, ...partialData };
-          this.saveLocalRoom(roomCode, appState.room, appState.cards, appState.connectedStudents);
-          renderApp();
-        }
-      },
-
-      /* 학생 접속 등록 (Presence) */
-      async registerStudentPresence(roomCode, studentInfo) {
-        const uid = this.user?.uid || ('stu-' + Date.now());
-        const payload = {
-          uid,
-          name: studentInfo.name,
-          colorId: studentInfo.colorId,
-          joinedAt: Date.now()
-        };
-        if (this.mode === 'firebase') {
-          if (!this.user) return;
-          await setDoc(this.presenceDocRef(roomCode, uid), payload);
-        } else {
-          this.loadLocalRoomSnapshot(roomCode);
-          const others = appState.connectedStudents.filter(u => u.uid !== uid && u.name !== studentInfo.name);
-          appState.connectedStudents = [...others, payload];
-          this.saveLocalRoom(roomCode, appState.room, appState.cards, appState.connectedStudents);
-        }
-      },
-
-      /* 실시간 구독 시작 */
-      subscribeRoom(roomCode) {
-        this.clearListeners();
-
-        if (this.mode === 'firebase') {
-          if (!this.user) return;
-
-          // 1) 방 메타데이터 구독
-          const unsubMeta = onSnapshot(
-            this.roomDocRef(roomCode),
-            (snap) => {
-              if (snap.exists()) {
-                appState.room = { ...appState.room, ...snap.data() };
-                renderApp();
-              }
-            },
-            (err) => console.error('방 메타 구독 오류:', err)
-          );
-
-          // 2) 사고 카드 컬렉션 구독 (RULE 2: orderBy 없이 전체 조회 후 JS에서 정렬)
-          const unsubCards = onSnapshot(
-            this.cardsColRef(roomCode),
-            (snap) => {
-              const list = [];
-              snap.forEach(d => list.push({ id: d.id, ...d.data() }));
-              list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-              appState.cards = list;
-              renderApp();
-            },
-            (err) => console.error('카드 컬렉션 구독 오류:', err)
-          );
-
-          // 3) 접속 학생 명단 구독
-          const unsubUsers = onSnapshot(
-            this.presenceColRef(roomCode),
-            (snap) => {
-              const users = [];
-              snap.forEach(d => users.push(d.data()));
-              users.sort((a, b) => (a.joinedAt || 0) - (b.joinedAt || 0));
-              appState.connectedStudents = users;
-              renderApp();
-            },
-            (err) => console.error('접속 학생 구독 오류:', err)
-          );
-
-          this.unsubs.push(unsubMeta, unsubCards, unsubUsers);
-        } else {
-          this.loadLocalRoomSnapshot(roomCode);
-        }
-      },
-
-      /* 카드 추가/수정/삭제 */
-      async upsertCard(roomCode, cardObj) {
-        if (this.mode === 'firebase') {
-          if (!this.user) return;
-          await setDoc(this.cardDocRef(roomCode, cardObj.id), cardObj);
-        } else {
-          const idx = appState.cards.findIndex(c => c.id === cardObj.id);
-          if (idx >= 0) appState.cards[idx] = cardObj;
-          else appState.cards.unshift(cardObj);
-          this.saveLocalRoom(roomCode, appState.room, appState.cards, appState.connectedStudents);
-          renderApp();
-        }
-      },
-
-      async updateCard(roomCode, cardId, partial) {
-        if (this.mode === 'firebase') {
-          if (!this.user) return;
-          await updateDoc(this.cardDocRef(roomCode, cardId), partial);
-        } else {
-          const target = appState.cards.find(c => c.id === cardId);
-          if (target) Object.assign(target, partial);
-          this.saveLocalRoom(roomCode, appState.room, appState.cards, appState.connectedStudents);
-          renderApp();
-        }
-      },
-
-      async deleteCard(roomCode, cardId) {
-        if (this.mode === 'firebase') {
-          if (!this.user) return;
-          await deleteDoc(this.cardDocRef(roomCode, cardId));
-        } else {
-          appState.cards = appState.cards.filter(c => c.id !== cardId);
-          this.saveLocalRoom(roomCode, appState.room, appState.cards, appState.connectedStudents);
-          renderApp();
-        }
-      }
-    };
-
-    /* =========================================================================
-       3. 애플리케이션 상태 (appState)
-       ========================================================================= */
-    const appState = {
-      screen: 'landing', // 'landing' | 'teacher' | 'student-join' | 'student-board'
+    const state = {
+      view: 'landing', // 'landing' | 'teacher' | 'student-entry' | 'student-board'
       roomCode: '',
+      roomRef: null,
 
-      // 실시간 동기화되는 방 데이터
-      room: {
-        title: SAMPLES[0].title,
-        prompt: SAMPLES[0].desc,
+      // Firebase rooms/{roomCode} 동기화 데이터
+      roomData: {
+        createdAt: 0,
+        stage: 1, // 1: See만 열기, 2: Think까지 열기, 3: Wonder까지 열기, 4: 전체 공개
+        topic: '🏮 조선 시대 저잣거리 풍경',
         imageUrl: '',
-        stageMode: 'see', // 'see' | 'think' | 'wonder' | 'all'
-        allowLikes: true
+        quadrants: [true, true, true, true], // true = 가려짐(커튼 닫힘), false = 열림
+        cards: {}
       },
-      cards: [],
-      connectedStudents: [],
 
-      // 교사용 로컬 UI 상태
+      // 교사 로컬 상태
       teacher: {
-        obsTool: 'none', // 'none' | 'magnifier' | 'quadrants'
-        revealedQuadrants: [false, false, false, false],
-        showStudentPopover: false,
-        filterText: '',
-        filterAuthor: 'ALL',
+        rejoinCodeInput: '',
+        magnifierOn: false,
+        quadrantModeOn: false,
         quickCol: 'see',
         quickText: ''
       },
 
-      // 학생용 로컬 UI 상태
+      // 학생 로컬 상태
       student: {
-        joinCodeInput: '',
+        studentId: 'stu-' + Math.random().toString(36).slice(2, 9),
+        codeInput: '',
         name: '',
-        colorId: 'sky',
+        colorId: 'yellow',
         activeTab: 'see',
         draftText: '',
         editingCardId: null,
         editingText: '',
-        likedCardIds: []
+        likedIds: []
       }
     };
 
+    let confirmActionCallback = null;
+
+    /* 로컬 백업 저장/로드 (오프라인 폴백용) */
+    function saveLocalBackup(code, data) {
+      try {
+        localStorage.setItem(`stw_backup_${code}`, JSON.stringify(data));
+      } catch (e) {}
+    }
+
+    function loadLocalBackup(code) {
+      try {
+        const raw = localStorage.getItem(`stw_backup_${code}`);
+        return raw ? JSON.parse(raw) : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function detachRoomListener() {
+      if (state.roomRef) {
+        try { state.roomRef.off(); } catch (e) {}
+        state.roomRef = null;
+      }
+    }
+
+    function subscribeToRoom(code) {
+      detachRoomListener();
+      if (!db) {
+        const cached = loadLocalBackup(code);
+        if (cached) state.roomData = { ...state.roomData, ...cached };
+        renderApp();
+        return;
+      }
+
+      state.roomRef = db.ref(`rooms/${code}`);
+      state.roomRef.on('value', (snapshot) => {
+        const val = snapshot.val();
+        if (!val) return;
+        state.roomData = {
+          createdAt: val.createdAt || Date.now(),
+          stage: Number(val.stage) || 1,
+          topic: val.topic !== undefined ? val.topic : '',
+          imageUrl: val.imageUrl || '',
+          quadrants: Array.isArray(val.quadrants) ? val.quadrants : [true, true, true, true],
+          cards: val.cards || {}
+        };
+        saveLocalBackup(code, state.roomData);
+        renderApp();
+      });
+    }
+
+    function syncRoomPatch(patch) {
+      state.roomData = { ...state.roomData, ...patch };
+      saveLocalBackup(state.roomCode, state.roomData);
+      if (db && state.roomCode) {
+        db.ref(`rooms/${state.roomCode}`).update(patch).catch(err => {
+          console.warn('Firebase 업데이트 오류:', err);
+        });
+      }
+      renderApp();
+    }
+
     /* =========================================================================
-       4. 공통 유틸리티 (토스트, 모달 제어, 단계 확인)
+       4. 공통 유틸리티 (토스트, 모달, 확인창, 단계 잠금 판별)
        ========================================================================= */
     function showToast(msg, tone = 'sky') {
       const box = document.getElementById('toast-container');
@@ -846,7 +671,6 @@
         sky: 'bg-sky-500 text-white border-sky-200',
         emerald: 'bg-emerald-500 text-white border-emerald-200',
         amber: 'bg-amber-400 text-slate-900 border-amber-200',
-        purple: 'bg-purple-500 text-white border-purple-200',
         rose: 'bg-rose-500 text-white border-rose-200'
       };
       const el = document.createElement('div');
@@ -876,130 +700,178 @@
       }
     }
 
-    function isStageUnlocked(colKey) {
-      const m = appState.room.stageMode || 'see';
-      if (m === 'all' || m === 'wonder') return true;
-      if (m === 'think') return colKey === 'see' || colKey === 'think';
-      if (m === 'see') return colKey === 'see';
+    function openConfirm(title, desc, onOk) {
+      document.getElementById('confirm-title').textContent = title;
+      document.getElementById('confirm-desc').textContent = desc;
+      confirmActionCallback = onOk;
+      openModal('confirm-modal');
+    }
+
+    function resolveConfirm(ok) {
+      closeModal('confirm-modal');
+      if (ok && confirmActionCallback) confirmActionCallback();
+      confirmActionCallback = null;
+    }
+
+    function isColumnUnlocked(colKey) {
+      const currentStage = Number(state.roomData.stage) || 1;
+      if (currentStage >= 4) return true;
+      if (colKey === 'see') return currentStage >= 1;
+      if (colKey === 'think') return currentStage >= 2;
+      if (colKey === 'wonder') return currentStage >= 3;
       return true;
     }
 
-    function generate4DigitRoomCode() {
-      return String(Math.floor(1000 + Math.random() * 9000));
+    function getCardsArray() {
+      const raw = state.roomData.cards || {};
+      return Object.keys(raw)
+        .map(id => ({ id, ...raw[id] }))
+        .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
     }
 
-    function getNoteColorObj(colorId) {
-      return NOTE_COLORS.find(c => c.id === colorId) || NOTE_COLORS[0];
+    function getStickyColorObj(colorId) {
+      return STICKY_COLORS.find(c => c.id === colorId) || STICKY_COLORS[0];
+    }
+
+    function formatTimeShort(ts) {
+      if (!ts) return '';
+      const d = new Date(ts);
+      return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
     }
 
     /* =========================================================================
-       5. 화면 전환 & 입장 액션 (역할 선택 / 교사 방 생성 / 학생 방 입장)
+       5. 화면 전환 & 방 생성 / 재입장 / 학생 검증 입장
        ========================================================================= */
-    async function enterAsTeacher() {
-      const code = generate4DigitRoomCode();
-      appState.roomCode = code;
-      const defaultSample = SAMPLES[0];
-      const initialRoom = {
-        title: defaultSample.title,
-        prompt: defaultSample.desc,
-        imageUrl: buildSampleIllustration(defaultSample.type),
-        stageMode: 'see',
-        allowLikes: true,
-        createdAt: Date.now()
+    function goLanding() {
+      detachRoomListener();
+      state.view = 'landing';
+      state.roomCode = '';
+      renderApp();
+    }
+
+    async function createTeacherRoom() {
+      const code = String(Math.floor(1000 + Math.random() * 9000));
+      const initialData = {
+        createdAt: Date.now(),
+        stage: 1,
+        topic: SAMPLE_MATERIALS[0].title,
+        imageUrl: buildEducationalSampleDataUrl(0),
+        quadrants: [true, true, true, true],
+        cards: {}
       };
-      appState.room = initialRoom;
-      appState.cards = [];
-      appState.connectedStudents = [];
-      appState.screen = 'teacher';
 
-      await RealtimeBackend.createRoom(code, initialRoom);
-      RealtimeBackend.subscribeRoom(code);
+      state.roomCode = code;
+      state.roomData = initialData;
+      state.teacher.magnifierOn = false;
+      state.teacher.quadrantModeOn = false;
+      state.view = 'teacher';
+
+      saveLocalBackup(code, initialData);
+      if (db) {
+        try {
+          await db.ref(`rooms/${code}`).set(initialData);
+        } catch (err) {
+          console.warn('방 생성 Firebase 쓰기 오류:', err);
+        }
+      }
+      subscribeToRoom(code);
       renderApp();
-      showToast(`🎉 수업 방 [${code}]이 개설되었습니다! 학생들에게 방 코드를 안내해 주세요.`, 'emerald');
+      showToast(`🎉 수업 방 [${code}]이 개설되었습니다!`, 'emerald');
     }
 
-    function goStudentJoinScreen(prefillCode = '') {
-      appState.student.joinCodeInput = prefillCode || appState.student.joinCodeInput || '';
-      appState.screen = 'student-join';
+    async function rejoinTeacherRoom() {
+      const input = document.getElementById('teacher-rejoin-input');
+      const code = (input ? input.value : state.teacher.rejoinCodeInput).trim();
+      if (!/^\d{4}$/.test(code)) {
+        showToast('이어할 4자리 숫자 방 코드를 입력해 주세요!', 'rose');
+        input?.focus();
+        return;
+      }
+
+      if (db) {
+        try {
+          const snap = await db.ref(`rooms/${code}`).once('value');
+          if (!snap.exists()) {
+            showToast(`방 코드 [${code}]을(를) 찾을 수 없습니다. 새 방을 만들어 주세요!`, 'rose');
+            return;
+          }
+        } catch (err) {
+          console.warn('방 조회 오류:', err);
+        }
+      }
+
+      state.roomCode = code;
+      state.view = 'teacher';
+      subscribeToRoom(code);
+      renderApp();
+      showToast(`🔄 기존 수업 방 [${code}]에 다시 연결되었습니다!`, 'sky');
+    }
+
+    function goStudentEntry(prefill = '') {
+      if (prefill) state.student.codeInput = prefill;
+      state.view = 'student-entry';
       renderApp();
     }
 
-    function backToLanding() {
-      RealtimeBackend.clearListeners();
-      appState.screen = 'landing';
-      renderApp();
-    }
-
-    async function submitStudentJoin() {
-      const codeInput = document.getElementById('stu-room-code-input');
-      const nameInput = document.getElementById('stu-name-input');
-      const code = (codeInput ? codeInput.value : appState.student.joinCodeInput).trim();
-      const name = (nameInput ? nameInput.value : appState.student.name).trim();
+    async function submitStudentEntry() {
+      const codeEl = document.getElementById('stu-code-input');
+      const nameEl = document.getElementById('stu-name-input');
+      const code = (codeEl ? codeEl.value : state.student.codeInput).trim();
+      const name = (nameEl ? nameEl.value : state.student.name).trim();
 
       if (!/^\d{4}$/.test(code)) {
-        showToast('선생님이 알려주신 4자리 숫자 방 코드를 입력해 주세요!', 'rose');
-        codeInput?.focus();
+        showToast('4자리 숫자 방 코드를 정확히 입력해 주세요!', 'rose');
+        codeEl?.focus();
         return;
       }
       if (!name) {
-        showToast('내 이름(또는 번호+이름)을 입력해 주세요!', 'amber');
-        nameInput?.focus();
+        showToast('내 이름을 입력해 주세요!', 'amber');
+        nameEl?.focus();
         return;
       }
 
-      const exists = await RealtimeBackend.checkRoomExists(code);
-      if (!exists) {
-        showToast(`방 코드 [${code}]을(를) 찾을 수 없어요. 숫자를 다시 확인해 주세요!`, 'rose');
+      // Firebase에서 방 존재 여부 확인
+      if (db) {
+        try {
+          const snap = await db.ref(`rooms/${code}`).once('value');
+          if (!snap.exists()) {
+            showToast(`방 코드 [${code}]가 존재하지 않습니다. 선생님 화면의 숫자를 확인해 주세요!`, 'rose');
+            return;
+          }
+        } catch (err) {
+          console.warn('방 확인 오류:', err);
+        }
+      } else if (!loadLocalBackup(code)) {
+        showToast(`방 코드 [${code}]를 찾을 수 없습니다.`, 'rose');
         return;
       }
 
-      appState.roomCode = code;
-      appState.student.joinCodeInput = code;
-      appState.student.name = name;
-      appState.student.activeTab = 'see';
-      appState.screen = 'student-board';
+      state.roomCode = code;
+      state.student.codeInput = code;
+      state.student.name = name;
+      state.student.activeTab = 'see';
+      state.view = 'student-board';
 
-      await RealtimeBackend.registerStudentPresence(code, {
-        name,
-        colorId: appState.student.colorId
-      });
-      RealtimeBackend.subscribeRoom(code);
+      subscribeToRoom(code);
       renderApp();
-      showToast(`🚀 [${code}] 수업 보드에 입장했어요!`, 'emerald');
+      showToast(`🚀 [${code}] 탐구 보드에 입장했습니다!`, 'emerald');
     }
 
     /* =========================================================================
-       6. 교사 전용 액션 (QR 초대, 단계 제어, 사진 업로드, 관찰 도구, 카드 제어)
+       6. 교사 전용 액션 (QR 초대, 단계 잠금, 이미지/4분할/돋보기, 카드 제어)
        ========================================================================= */
     function openInviteModal() {
-      const code = appState.roomCode;
+      const code = state.roomCode;
       document.getElementById('invite-room-code').textContent = code;
-
-      const baseUrl = window.location.href.split('?')[0];
-      const joinUrl = `${baseUrl}?room=${code}&role=student`;
-      document.getElementById('invite-url-preview').textContent = joinUrl;
-
-      const qrBox = document.getElementById('invite-qr-container');
-      qrBox.innerHTML = '';
-      if (typeof QRCode !== 'undefined') {
-        new QRCode(qrBox, {
-          text: joinUrl,
-          width: 190,
-          height: 190,
-          colorDark: '#1E293B',
-          colorLight: '#FFFFFF',
-          correctLevel: QRCode.CorrectLevel.M
-        });
-      } else {
-        qrBox.innerHTML = `<div class="p-4 text-xs text-slate-500">QR 라이브러리를 불러오는 중입니다. 방 코드 <strong>${code}</strong>를 안내해 주세요!</div>`;
-      }
-
+      const joinUrl = `${window.location.origin}${window.location.pathname}?room=${code}`;
+      document.getElementById('invite-url-text').textContent = joinUrl;
+      document.getElementById('invite-qr-img').src =
+        `https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=${encodeURIComponent(joinUrl)}`;
       openModal('invite-modal');
     }
 
-    function copyInviteLink() {
-      const baseUrl = window.location.href.split('?')[0];
-      const joinUrl = `${baseUrl}?room=${appState.roomCode}&role=student`;
+    function copyInviteUrl() {
+      const joinUrl = `${window.location.origin}${window.location.pathname}?room=${state.roomCode}`;
       try {
         const ta = document.createElement('textarea');
         ta.value = joinUrl;
@@ -1015,33 +887,23 @@
       }
     }
 
-    async function changeTeacherStageMode(modeId) {
-      await RealtimeBackend.updateRoom(appState.roomCode, { stageMode: modeId });
-      const labelObj = STAGE_MODES.find(m => m.id === modeId);
-      showToast(`🎬 모든 학생 화면이 [${labelObj?.label}] 상태로 동기화되었어요!`, 'emerald');
+    function setTeacherStage(stageNum) {
+      syncRoomPatch({ stage: stageNum });
+      const btnObj = STAGE_BUTTONS.find(b => b.stage === stageNum);
+      showToast(`🎬 [${btnObj?.label}] 상태로 모든 학생 화면이 동기화되었습니다!`, 'emerald');
     }
 
-    async function toggleAllowLikes() {
-      const next = !appState.room.allowLikes;
-      await RealtimeBackend.updateRoom(appState.roomCode, { allowLikes: next });
-      showToast(next ? '❤️ 학생 공감(하트) 기능을 켰습니다.' : '🤍 학생 공감 기능을 잠시 껐습니다.', 'sky');
-    }
-
-    function compressImageFile(file) {
+    function compressImageToJpeg(file) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
-        reader.onload = (e) => {
+        reader.onload = (ev) => {
           const img = new Image();
           img.onload = () => {
-            // Firestore 1MB 문서 한도 내에서 모든 학생에게 빠르게 전송되도록 760px, JPEG 0.72 압축
-            const MAX_DIM = 760;
+            const MAX_W = 800;
             let { width, height } = img;
-            if (width > height && width > MAX_DIM) {
-              height = Math.round((height * MAX_DIM) / width);
-              width = MAX_DIM;
-            } else if (height >= width && height > MAX_DIM) {
-              width = Math.round((width * MAX_DIM) / height);
-              height = MAX_DIM;
+            if (width > MAX_W) {
+              height = Math.round((height * MAX_W) / width);
+              width = MAX_W;
             }
             const canvas = document.createElement('canvas');
             canvas.width = width;
@@ -1053,193 +915,190 @@
             resolve(canvas.toDataURL('image/jpeg', 0.72));
           };
           img.onerror = reject;
-          img.src = e.target.result;
+          img.src = ev.target.result;
         };
         reader.onerror = reject;
         reader.readAsDataURL(file);
       });
     }
 
-    async function handleTeacherImageFile(file) {
+    async function handleTeacherUploadImage(file) {
       if (!file || !file.type.startsWith('image/')) {
-        showToast('이미지 파일(JPG, PNG, WebP)만 올릴 수 있어요!', 'rose');
+        showToast('이미지 파일(JPG, PNG 등)만 업로드할 수 있습니다.', 'rose');
         return;
       }
       try {
-        const dataUrl = await compressImageFile(file);
-        const baseName = file.name.replace(/\.[^/.]+$/, '');
-        appState.teacher.obsTool = 'none';
-        appState.teacher.revealedQuadrants = [false, false, false, false];
-        await RealtimeBackend.updateRoom(appState.roomCode, {
-          imageUrl: dataUrl,
-          title: baseName ? `🖼️ ${baseName}` : appState.room.title
+        const compressedUrl = await compressImageToJpeg(file);
+        const cleanTitle = file.name.replace(/\.[^/.]+$/, '');
+        state.teacher.magnifierOn = false;
+        syncRoomPatch({
+          imageUrl: compressedUrl,
+          topic: cleanTitle ? `🖼️ ${cleanTitle}` : state.roomData.topic,
+          quadrants: [true, true, true, true]
         });
-        showToast('📸 새 탐구 자료가 모든 학생 태블릿에 전송되었어요!', 'sky');
+        showToast('📸 탐구 이미지가 모든 학생 기기에 공유되었습니다!', 'sky');
       } catch (err) {
-        showToast('이미지 업로드 중 오류가 발생했습니다.', 'rose');
+        showToast('이미지 압축 및 업로드 중 오류가 발생했습니다.', 'rose');
       }
     }
 
-    async function applyStimulusUrl() {
-      const input = document.getElementById('stimulus-url-input');
+    function applySampleMaterial(idx) {
+      const sample = SAMPLE_MATERIALS[idx];
+      if (!sample) return;
+      state.teacher.magnifierOn = false;
+      syncRoomPatch({
+        topic: sample.title,
+        imageUrl: buildEducationalSampleDataUrl(sample.index),
+        quadrants: [true, true, true, true]
+      });
+      closeModal('material-modal');
+      showToast(`🎨 '${sample.title}' 탐구 자료가 적용되었습니다!`, 'emerald');
+    }
+
+    function applyCustomImageUrl() {
+      const input = document.getElementById('custom-image-url-input');
       const url = (input?.value || '').trim();
       if (!url) return;
-      appState.teacher.obsTool = 'none';
-      appState.teacher.revealedQuadrants = [false, false, false, false];
-      await RealtimeBackend.updateRoom(appState.roomCode, { imageUrl: url });
-      closeModal('url-modal');
-      showToast('🔗 이미지 URL이 적용되었습니다!', 'sky');
-    }
-
-    function openSampleModal() {
-      const grid = document.getElementById('sample-list-grid');
-      if (grid) {
-        grid.innerHTML = SAMPLES.map((s, idx) => `
-          <button type="button" onclick="applySampleToRoom(${idx})"
-            class="btn-clay text-left p-3.5 rounded-2xl bg-slate-50 hover:bg-sky-50 border-2 border-slate-200 hover:border-sky-300 transition space-y-1">
-            <div class="font-display font-bold text-base text-slate-800">${s.title}</div>
-            <div class="text-xs text-slate-500 line-clamp-2">${s.desc}</div>
-          </button>
-        `).join('');
-      }
-      openModal('sample-modal');
-    }
-
-    async function applySampleToRoom(idx) {
-      const s = SAMPLES[idx];
-      if (!s) return;
-      appState.teacher.obsTool = 'none';
-      appState.teacher.revealedQuadrants = [false, false, false, false];
-      await RealtimeBackend.updateRoom(appState.roomCode, {
-        title: s.title,
-        prompt: s.desc,
-        imageUrl: buildSampleIllustration(s.type)
+      state.teacher.magnifierOn = false;
+      syncRoomPatch({
+        imageUrl: url,
+        quadrants: [true, true, true, true]
       });
-      closeModal('sample-modal');
-      showToast(`✨ '${s.title}' 샘플 자료를 띄웠어요!`, 'emerald');
+      closeModal('material-modal');
+      showToast('🔗 외부 이미지 URL이 적용되었습니다!', 'sky');
     }
 
-    async function clearAllCardsInRoom() {
-      const list = [...appState.cards];
-      for (const c of list) {
-        await RealtimeBackend.deleteCard(appState.roomCode, c.id);
+    function toggleMagnifierTool() {
+      state.teacher.magnifierOn = !state.teacher.magnifierOn;
+      if (state.teacher.magnifierOn) state.teacher.quadrantModeOn = false;
+      renderApp();
+    }
+
+    function toggleQuadrantMode() {
+      state.teacher.quadrantModeOn = !state.teacher.quadrantModeOn;
+      if (state.teacher.quadrantModeOn) {
+        state.teacher.magnifierOn = false;
+        // 커튼 모드를 켤 때 4칸 모두 가림(true) 상태로 시작
+        syncRoomPatch({ quadrants: [true, true, true, true] });
+      } else {
+        // 커튼 모드를 끄면 학생 화면에서도 모두 보이도록 false 배열로 동기화
+        syncRoomPatch({ quadrants: [false, false, false, false] });
       }
-      closeModal('sample-modal');
-      showToast('🧹 보드의 모든 생각 카드를 비웠습니다.', 'amber');
     }
 
-    function toggleObsTool(tool) {
-      appState.teacher.obsTool = appState.teacher.obsTool === tool ? 'none' : tool;
-      if (appState.teacher.obsTool === 'quadrants') {
-        appState.teacher.revealedQuadrants = [false, false, false, false];
-      }
-      renderApp();
+    function toggleSingleQuadrant(qIdx) {
+      const next = [...(state.roomData.quadrants || [true, true, true, true])];
+      next[qIdx] = !next[qIdx];
+      syncRoomPatch({ quadrants: next });
     }
 
-    function toggleQuadrant(idx) {
-      appState.teacher.revealedQuadrants[idx] = !appState.teacher.revealedQuadrants[idx];
-      renderApp();
+    function openAllQuadrants() {
+      syncRoomPatch({ quadrants: [false, false, false, false] });
+      showToast('✨ 4분할 가림막을 모두 열었습니다!', 'emerald');
     }
 
-    function revealAllQuadrants() {
-      appState.teacher.revealedQuadrants = [true, true, true, true];
-      renderApp();
-    }
-
-    /* 교사 보드에서 직접 의견 카드 추가 */
-    async function submitTeacherQuickCard() {
+    /* 교사 보드 직접 카드 추가 & 카드 조작 */
+    function submitTeacherDirectCard() {
       const input = document.getElementById('teacher-quick-input');
-      const text = (input ? input.value : appState.teacher.quickText).trim();
+      const text = (input ? input.value : state.teacher.quickText).trim();
       if (!text) {
-        showToast('추가할 내용을 입력해 주세요!', 'amber');
+        showToast('등록할 내용을 입력해 주세요!', 'amber');
         return;
       }
-      const cardObj = {
-        id: 'card-' + Date.now() + '-' + Math.random().toString(36).slice(2, 5),
-        col: appState.teacher.quickCol,
+      const newId = 'c_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5);
+      const cardData = {
+        col: state.teacher.quickCol,
         author: '선생님·함께',
-        authorUid: RealtimeBackend.user?.uid || 'teacher',
-        colorId: 'cream',
+        studentId: 'teacher',
+        colorId: 'yellow',
         text,
         likes: 0,
         starred: false,
         createdAt: Date.now()
       };
-      appState.teacher.quickText = '';
-      await RealtimeBackend.upsertCard(appState.roomCode, cardObj);
-      showToast('📌 보드에 카드를 추가했어요!', 'emerald');
+      state.teacher.quickText = '';
+      if (db && state.roomCode) {
+        db.ref(`rooms/${state.roomCode}/cards/${newId}`).set(cardData);
+      } else {
+        const nextCards = { ...(state.roomData.cards || {}), [newId]: cardData };
+        syncRoomPatch({ cards: nextCards });
+      }
+      showToast('📌 보드에 새 카드를 붙였습니다!', 'emerald');
     }
 
-    /* 카드 이동 / 핵심 질문 별표 / 공감 / 삭제 / 확대 발표 */
-    async function moveCardColumn(cardId, dir) {
-      const card = appState.cards.find(c => c.id === cardId);
+    function moveCardColumn(cardId, delta) {
+      const card = state.roomData.cards?.[cardId];
       if (!card) return;
       const order = ['see', 'think', 'wonder'];
-      const nextIdx = order.indexOf(card.col) + dir;
+      const nextIdx = order.indexOf(card.col) + delta;
       if (nextIdx < 0 || nextIdx >= order.length) return;
       const nextCol = order[nextIdx];
-      await RealtimeBackend.updateCard(appState.roomCode, cardId, { col: nextCol });
-      const colMeta = COLUMNS[nextIdx];
-      showToast(`카드를 [${colMeta.shortTitle}] 칸으로 옮겼어요!`, 'sky');
-    }
-
-    async function toggleCardStar(cardId) {
-      const card = appState.cards.find(c => c.id === cardId);
-      if (!card) return;
-      const next = !card.starred;
-      await RealtimeBackend.updateCard(appState.roomCode, cardId, { starred: next });
-      if (next) showToast('⭐ 우리 반 핵심 탐구 질문으로 선정되었어요!', 'purple');
-    }
-
-    async function toggleCardLike(cardId) {
-      if (!appState.room.allowLikes && appState.screen !== 'teacher') {
-        showToast('지금은 선생님이 공감 버튼을 잠시 잠가두었어요.', 'amber');
-        return;
-      }
-      const card = appState.cards.find(c => c.id === cardId);
-      if (!card) return;
-
-      const alreadyLiked = appState.student.likedCardIds.includes(cardId);
-      if (alreadyLiked) {
-        appState.student.likedCardIds = appState.student.likedCardIds.filter(id => id !== cardId);
-        await RealtimeBackend.updateCard(appState.roomCode, cardId, {
-          likes: Math.max(0, (card.likes || 0) - 1)
-        });
+      if (db && state.roomCode) {
+        db.ref(`rooms/${state.roomCode}/cards/${cardId}/col`).set(nextCol);
       } else {
-        appState.student.likedCardIds.push(cardId);
-        await RealtimeBackend.updateCard(appState.roomCode, cardId, {
-          likes: (card.likes || 0) + 1
-        });
+        const nextCards = { ...state.roomData.cards, [cardId]: { ...card, col: nextCol } };
+        syncRoomPatch({ cards: nextCards });
       }
     }
 
-    async function removeCard(cardId) {
-      await RealtimeBackend.deleteCard(appState.roomCode, cardId);
+    function toggleCardStar(cardId) {
+      const card = state.roomData.cards?.[cardId];
+      if (!card) return;
+      const nextVal = !card.starred;
+      if (db && state.roomCode) {
+        db.ref(`rooms/${state.roomCode}/cards/${cardId}/starred`).set(nextVal);
+      } else {
+        const nextCards = { ...state.roomData.cards, [cardId]: { ...card, starred: nextVal } };
+        syncRoomPatch({ cards: nextCards });
+      }
+      if (nextVal) showToast('⭐ 핵심 탐구 질문으로 상단에 고정되었습니다!', 'amber');
+    }
+
+    function deleteCardById(cardId) {
+      if (db && state.roomCode) {
+        db.ref(`rooms/${state.roomCode}/cards/${cardId}`).remove();
+      } else {
+        const nextCards = { ...(state.roomData.cards || {}) };
+        delete nextCards[cardId];
+        syncRoomPatch({ cards: nextCards });
+      }
       closeModal('spotlight-modal');
       showToast('카드를 삭제했습니다.', 'rose');
     }
 
+    function requestClearBoardCards() {
+      openConfirm('보드 카드 모두 비우기', '현재 방에 올라온 모든 학생 의견 카드를 삭제할까요? (탐구 이미지와 방 코드는 유지됩니다)', () => {
+        if (db && state.roomCode) {
+          db.ref(`rooms/${state.roomCode}/cards`).set({});
+        } else {
+          syncRoomPatch({ cards: {} });
+        }
+        showToast('🧹 보드의 모든 카드를 깨끗이 비웠습니다.', 'amber');
+      });
+    }
+
     function openSpotlightModal(cardId) {
-      const card = appState.cards.find(c => c.id === cardId);
+      const card = state.roomData.cards?.[cardId];
       if (!card) return;
       const colMeta = COLUMNS.find(c => c.key === card.col) || COLUMNS[0];
-      const box = document.getElementById('spotlight-box');
-      box.className = `max-w-2xl w-full rounded-[2.4rem] p-6 sm:p-10 shadow-2xl border-4 border-white space-y-6 animate-pop-in ${colMeta.spotlightBg}`;
+      const body = document.getElementById('spotlight-card-body');
+      body.className = `max-w-2xl w-full rounded-[2.4rem] p-6 sm:p-10 shadow-2xl border-4 border-white space-y-6 animate-pop-in ${colMeta.spotlightBg}`;
 
-      box.innerHTML = `
+      body.innerHTML = `
         <div class="flex items-center justify-between gap-2">
           <div class="flex items-center gap-2 flex-wrap">
             <span class="px-4 py-1.5 rounded-full ${colMeta.headerBg} text-white font-display text-sm sm:text-base shadow">
-              ${colMeta.title}
+              ${colMeta.shortTitle}
             </span>
             <span class="px-3.5 py-1.5 rounded-full bg-white text-slate-700 font-display text-sm sm:text-base shadow-sm border border-slate-200">
               ✍️ ${card.author}
             </span>
+            <span class="text-xs font-bold text-slate-400">${formatTimeShort(card.createdAt)}</span>
           </div>
           <button onclick="closeModal('spotlight-modal')" class="w-11 h-11 rounded-full bg-white hover:bg-rose-50 font-bold text-xl text-slate-600 shadow">✕</button>
         </div>
 
-        <div class="bg-white/95 rounded-3xl p-6 sm:p-8 border-2 border-white shadow-inner min-h-[160px] flex items-center justify-center text-center">
+        <div class="bg-white/95 rounded-3xl p-6 sm:p-9 border-2 border-white shadow-inner min-h-[170px] flex items-center justify-center text-center">
           <p class="font-display font-bold text-2xl sm:text-4xl text-slate-800 leading-relaxed break-keep">
             “${card.text}”
           </p>
@@ -1247,13 +1106,13 @@
 
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div class="flex items-center gap-2">
-            <button onclick="toggleCardLike('${card.id}'); openSpotlightModal('${card.id}')"
-              class="btn-tactile px-4 py-2.5 rounded-2xl bg-rose-100 hover:bg-rose-200 text-rose-700 font-display text-base flex items-center gap-1.5">
+            <button type="button" onclick="toggleCardLike('${cardId}'); setTimeout(() => openSpotlightModal('${cardId}'), 80);"
+              class="btn-clay px-4 py-2.5 rounded-2xl bg-rose-100 hover:bg-rose-200 text-rose-700 font-display text-base flex items-center gap-1.5">
               <span>❤️ 공감</span>
               <span class="font-sans font-black">${card.likes || 0}</span>
             </button>
-            <button onclick="toggleCardStar('${card.id}'); openSpotlightModal('${card.id}')"
-              class="btn-tactile px-4 py-2.5 rounded-2xl font-display text-base flex items-center gap-1.5 ${
+            <button type="button" onclick="toggleCardStar('${cardId}'); setTimeout(() => openSpotlightModal('${cardId}'), 80);"
+              class="btn-clay px-4 py-2.5 rounded-2xl font-display text-base flex items-center gap-1.5 ${
                 card.starred ? 'bg-amber-400 text-slate-900 shadow' : 'bg-white border border-slate-200 text-slate-600'
               }">
               <span>${card.starred ? '⭐ 핵심 질문 선정됨' : '☆ 핵심 질문 선정'}</span>
@@ -1262,15 +1121,15 @@
 
           <div class="flex items-center gap-1.5">
             ${card.col !== 'see' ? `
-              <button onclick="moveCardColumn('${card.id}', -1); openSpotlightModal('${card.id}')"
-                class="btn-tactile px-3.5 py-2.5 rounded-2xl bg-white border border-slate-200 font-display text-sm text-slate-700">
-                ◀ 왼쪽 칸으로
+              <button type="button" onclick="moveCardColumn('${cardId}', -1); setTimeout(() => openSpotlightModal('${cardId}'), 80);"
+                class="btn-clay px-3.5 py-2.5 rounded-2xl bg-white border border-slate-200 font-display text-sm text-slate-700">
+                ◀ 왼쪽 칸
               </button>
             ` : ''}
             ${card.col !== 'wonder' ? `
-              <button onclick="moveCardColumn('${card.id}', 1); openSpotlightModal('${card.id}')"
-                class="btn-tactile px-3.5 py-2.5 rounded-2xl bg-white border border-slate-200 font-display text-sm text-slate-700">
-                오른쪽 칸으로 ▶
+              <button type="button" onclick="moveCardColumn('${cardId}', 1); setTimeout(() => openSpotlightModal('${cardId}'), 80);"
+                class="btn-clay px-3.5 py-2.5 rounded-2xl bg-white border border-slate-200 font-display text-sm text-slate-700">
+                오른쪽 칸 ▶
               </button>
             ` : ''}
           </div>
@@ -1280,190 +1139,213 @@
     }
 
     /* =========================================================================
-       7. 학생 전용 액션 (의견 제출, 문장 도우미, 내 카드 수정/삭제, 이미지 확대)
+       7. 학생 전용 액션 (의견 제출, 문장 도우미, 내 카드 수정/삭제, 좋아요)
        ========================================================================= */
-    function selectStudentTab(colKey) {
-      appState.student.activeTab = colKey;
-      renderApp();
-    }
-
-    function insertStudentStarter(starterText) {
-      const ta = document.getElementById('stu-draft-textarea');
+    function insertStarterPhrase(phrase) {
+      const ta = document.getElementById('stu-opinion-textarea');
       if (!ta) return;
       const cur = ta.value;
-      const next = cur ? (cur.endsWith(' ') ? cur + starterText : cur + ' ' + starterText) : starterText;
-      appState.student.draftText = next;
+      const next = cur ? (cur.endsWith(' ') ? cur + phrase : cur + ' ' + phrase) : phrase;
+      state.student.draftText = next;
       ta.value = next;
       ta.focus();
     }
 
-    async function submitStudentCard() {
-      const colKey = appState.student.activeTab;
-      if (!isStageUnlocked(colKey)) {
-        showToast('🔒 아직 선생님이 이 단계를 열지 않으셨어요!', 'amber');
+    function submitStudentOpinion() {
+      const colKey = state.student.activeTab;
+      if (!isColumnUnlocked(colKey)) {
+        showToast('🔒 선생님이 다음 단계를 열어주실 때까지 기다려요!', 'amber');
         return;
       }
 
-      const ta = document.getElementById('stu-draft-textarea');
-      const text = (ta ? ta.value : appState.student.draftText).trim();
+      const ta = document.getElementById('stu-opinion-textarea');
+      const text = (ta ? ta.value : state.student.draftText).trim();
       if (!text) {
         showToast('보드에 올릴 내 생각을 먼저 적어주세요! ✏️', 'amber');
         ta?.focus();
         return;
       }
 
-      const cardObj = {
-        id: 'card-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+      const newId = 'c_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+      const cardData = {
         col: colKey,
-        author: appState.student.name,
-        authorUid: RealtimeBackend.user?.uid || 'student',
-        colorId: appState.student.colorId,
+        author: state.student.name,
+        studentId: state.student.studentId,
+        colorId: state.student.colorId,
         text,
         likes: 0,
         starred: false,
         createdAt: Date.now()
       };
 
-      appState.student.draftText = '';
-      await RealtimeBackend.upsertCard(appState.roomCode, cardObj);
-      showToast('🚀 전자칠판 보드에 내 의견이 올라갔어요!', 'emerald');
+      state.student.draftText = '';
+      if (db && state.roomCode) {
+        db.ref(`rooms/${state.roomCode}/cards/${newId}`).set(cardData);
+      } else {
+        const nextCards = { ...(state.roomData.cards || {}), [newId]: cardData };
+        syncRoomPatch({ cards: nextCards });
+      }
+      showToast('🚀 전자칠판 보드에 내 생각이 올라갔어요!', 'emerald');
     }
 
-    function startEditMyCard(cardId) {
-      const card = appState.cards.find(c => c.id === cardId);
+    function toggleCardLike(cardId) {
+      const card = state.roomData.cards?.[cardId];
       if (!card) return;
-      appState.student.editingCardId = cardId;
-      appState.student.editingText = card.text;
+
+      const liked = state.student.likedIds.includes(cardId);
+      const nextLikes = liked ? Math.max(0, (card.likes || 0) - 1) : (card.likes || 0) + 1;
+
+      if (liked) {
+        state.student.likedIds = state.student.likedIds.filter(id => id !== cardId);
+      } else {
+        state.student.likedIds.push(cardId);
+      }
+
+      if (db && state.roomCode) {
+        db.ref(`rooms/${state.roomCode}/cards/${cardId}/likes`).set(nextLikes);
+      } else {
+        const nextCards = { ...state.roomData.cards, [cardId]: { ...card, likes: nextLikes } };
+        syncRoomPatch({ cards: nextCards });
+      }
+    }
+
+    function startEditStudentCard(cardId) {
+      const card = state.roomData.cards?.[cardId];
+      if (!card) return;
+      state.student.editingCardId = cardId;
+      state.student.editingText = card.text;
       renderApp();
     }
 
-    function cancelEditMyCard() {
-      appState.student.editingCardId = null;
-      appState.student.editingText = '';
-      renderApp();
-    }
-
-    async function saveEditMyCard(cardId) {
-      const input = document.getElementById(`stu-edit-input-${cardId}`);
-      const nextText = (input ? input.value : appState.student.editingText).trim();
+    function saveEditStudentCard(cardId) {
+      const input = document.getElementById(`stu-edit-box-${cardId}`);
+      const nextText = (input ? input.value : state.student.editingText).trim();
       if (!nextText) {
         showToast('내용을 비워둘 수 없어요!', 'rose');
         return;
       }
-      await RealtimeBackend.updateCard(appState.roomCode, cardId, { text: nextText });
-      appState.student.editingCardId = null;
-      appState.student.editingText = '';
+      if (db && state.roomCode) {
+        db.ref(`rooms/${state.roomCode}/cards/${cardId}/text`).set(nextText);
+      } else {
+        const card = state.roomData.cards[cardId];
+        const nextCards = { ...state.roomData.cards, [cardId]: { ...card, text: nextText } };
+        syncRoomPatch({ cards: nextCards });
+      }
+      state.student.editingCardId = null;
+      state.student.editingText = '';
       showToast('✅ 내 의견이 수정되었어요!', 'sky');
     }
 
-    function openStudentZoomImage() {
-      const imgEl = document.getElementById('student-zoom-img');
-      if (imgEl && appState.room.imageUrl) {
-        imgEl.src = appState.room.imageUrl;
-        openModal('student-zoom-modal');
+    /* =========================================================================
+       8. 화면 렌더링 (Landing / Teacher Board / Student Entry / Student Board)
+       ========================================================================= */
+    function updateHeaderBadge() {
+      const wrap = document.getElementById('room-badge-wrap');
+      if (!wrap) return;
+      if (state.roomCode && (state.view === 'teacher' || state.view === 'student-board')) {
+        wrap.innerHTML = `
+          <span class="px-3 py-1.5 rounded-full bg-slate-800 text-amber-300 font-display text-xs sm:text-sm shadow-sm">
+            방 코드: <strong class="text-white tracking-wider">${state.roomCode}</strong>
+          </span>
+        `;
+      } else {
+        wrap.innerHTML = '';
       }
     }
 
-    /* =========================================================================
-       8. 화면 렌더러 (Landing / Teacher View / Student Join / Student Board)
-       ========================================================================= */
     function renderApp() {
-      const root = document.getElementById('app-root');
-      if (!root) return;
+      updateHeaderBadge();
+      const stage = document.getElementById('app-stage');
+      if (!stage) return;
 
-      if (appState.screen === 'landing') {
-        renderLandingScreen(root);
-      } else if (appState.screen === 'teacher') {
-        renderTeacherScreen(root);
-      } else if (appState.screen === 'student-join') {
-        renderStudentJoinScreen(root);
-      } else {
-        renderStudentBoardScreen(root);
-      }
+      if (state.view === 'landing') renderLandingView(stage);
+      else if (state.view === 'teacher') renderTeacherView(stage);
+      else if (state.view === 'student-entry') renderStudentEntryView(stage);
+      else renderStudentBoardView(stage);
     }
 
     /* (1) 초기 역할 선택 화면 */
-    function renderLandingScreen(root) {
-      const isCloudLive = RealtimeBackend.mode === 'firebase';
-      root.innerHTML = `
+    function renderLandingView(stage) {
+      stage.innerHTML = `
         <div class="flex-1 flex flex-col items-center justify-center px-4 py-8 max-w-4xl mx-auto w-full space-y-8 animate-pop-in">
-          <!-- 상단 타이틀 배너 -->
-          <div class="text-center space-y-3">
-          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/90 border-2 border-sky-200 shadow-sm">
-            <span class="px-2.5 py-0.5 rounded-full bg-gradient-to-r from-sky-400 to-emerald-400 text-white font-display text-xs sm:text-sm">흥부쌤의</span>
-            <span class="text-xs sm:text-sm font-bold text-slate-600">실시간 다중 기기 참여형 IB 사고 루틴</span>
-          </div>
-
-          <h1 class="font-display font-bold text-3xl sm:text-5xl stw-title-grad leading-tight py-1">
-            See Think Wonder<br class="sm:hidden" /> 비주얼 보드
-          </h1>
-          <p class="text-sm sm:text-base text-slate-500 max-w-xl mx-auto break-keep">
+          <div class="text-center space-y-2.5">
+            <div class="inline-flex items-center gap-1.5 px-4 py-1 rounded-full bg-white border-2 border-amber-200 text-amber-800 font-display text-xs sm:text-sm shadow-sm">
+              <span>✨ 실시간 다중 기기 사고 가시화 탐구 보드</span>
+            </div>
+            <h2 class="font-display font-bold text-3xl sm:text-5xl title-gradient leading-tight py-1">
+              흥부쌤의 See Think Wonder 비주얼 보드
+            </h2>
+            <p class="text-sm sm:text-base text-slate-500 max-w-xl mx-auto break-keep">
               선생님 전자칠판과 학생들의 태블릿·스마트폰을 실시간으로 연결하여<br class="hidden sm:inline" />
-              <strong>본 것(관찰) → 생각한 것(추론) → 궁금한 것(탐구 질문)</strong>을 함께 모아요!
+              <strong>관찰(See) · 추론(Think) · 질문(Wonder)</strong>을 함께 모으고 토론해 보아요!
             </p>
           </div>
 
-          <!-- 2개의 대형 역할 선택 카드 -->
           <div class="grid grid-cols-1 md:grid-cols-2 gap-5 w-full">
-            <!-- 교사 화면 카드 -->
-            <button type="button" onclick="enterAsTeacher()"
-              class="btn-clay group text-left bg-gradient-to-br from-sky-100/95 via-white to-blue-100/90 border-4 border-white rounded-[2.4rem] p-7 sm:p-8 shadow-xl hover:shadow-2xl flex flex-col justify-between gap-6">
+            <!-- 1) 교사 화면 열기 카드 -->
+            <div class="bg-gradient-to-br from-[#E0F2FE]/95 via-white to-blue-100/90 border-4 border-white rounded-[2.4rem] p-6 sm:p-8 shadow-xl flex flex-col justify-between gap-5">
               <div class="space-y-3">
                 <div class="flex items-center justify-between">
-                  <span class="w-16 h-16 rounded-3xl bg-gradient-to-br from-sky-400 to-blue-500 text-white text-3xl flex items-center justify-center shadow-md">🖥️</span>
-                  <span class="px-3.5 py-1 rounded-full bg-sky-500 text-white font-display text-xs sm:text-sm shadow-sm">전자칠판 · 교사 PC</span>
+                  <span class="w-15 h-15 p-3 rounded-3xl bg-gradient-to-br from-sky-400 to-blue-500 text-white text-3xl flex items-center justify-center shadow-md">🖥️</span>
+                  <span class="px-3.5 py-1 rounded-full bg-sky-500 text-white font-display text-xs sm:text-sm">전자칠판 · 교사 PC</span>
                 </div>
-                <h2 class="font-display font-bold text-2xl sm:text-3xl text-slate-800">교사 화면 열기</h2>
+                <h3 class="font-display font-bold text-2xl sm:text-3xl text-slate-800">교사 화면 열기</h3>
                 <p class="text-xs sm:text-sm text-slate-600 leading-relaxed break-keep">
-                  새로운 수업 방(4자리 코드 & QR)을 만들고, 탐구 자료 공유와 단계별 공개 잠금·실시간 보드 정리를 진행합니다.
+                  새 수업 방(4자리 코드 & QR)을 만들거나, 기존 방 코드를 입력해 수업을 이어갑니다.
                 </p>
               </div>
-              <div class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-sky-400 to-blue-500 text-white font-display text-lg text-center shadow-md group-hover:brightness-105">
-                수업 방 만들기 🚀
-              </div>
-            </button>
 
-            <!-- 학생 화면 카드 -->
-            <button type="button" onclick="goStudentJoinScreen()"
-              class="btn-clay group text-left bg-gradient-to-br from-rose-100/95 via-white to-amber-100/90 border-4 border-white rounded-[2.4rem] p-7 sm:p-8 shadow-xl hover:shadow-2xl flex flex-col justify-between gap-6">
+              <div class="space-y-2.5">
+                <button type="button" onclick="createTeacherRoom()"
+                  class="btn-clay w-full py-4 rounded-2xl bg-gradient-to-r from-sky-400 to-blue-500 hover:brightness-105 text-white font-display text-lg sm:text-xl shadow-md border-2 border-white">
+                  ✨ 새 수업 방 만들기
+                </button>
+
+                <div class="flex gap-2">
+                  <input id="teacher-rejoin-input" type="text" inputmode="numeric" maxlength="4"
+                    value="${state.teacher.rejoinCodeInput}"
+                    oninput="state.teacher.rejoinCodeInput = this.value.replace(/[^0-9]/g, '')"
+                    onkeydown="if(event.key==='Enter') rejoinTeacherRoom()"
+                    placeholder="기존 4자리 방 코드"
+                    class="flex-1 px-3.5 py-2.5 rounded-2xl bg-white border-2 border-sky-200 focus:border-sky-400 outline-none font-display text-base text-center text-slate-800" />
+                  <button type="button" onclick="rejoinTeacherRoom()"
+                    class="btn-clay px-4 py-2.5 rounded-2xl bg-white hover:bg-sky-50 border-2 border-sky-200 text-sky-800 font-display text-sm shrink-0">
+                    기존 방 이어하기
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- 2) 학생 화면 참여 카드 -->
+            <div class="bg-gradient-to-br from-[#FFE4E6]/95 via-white to-[#FEF3C7]/90 border-4 border-white rounded-[2.4rem] p-6 sm:p-8 shadow-xl flex flex-col justify-between gap-5">
               <div class="space-y-3">
                 <div class="flex items-center justify-between">
-                  <span class="w-16 h-16 rounded-3xl bg-gradient-to-br from-rose-400 to-amber-400 text-white text-3xl flex items-center justify-center shadow-md">📱</span>
-                  <span class="px-3.5 py-1 rounded-full bg-rose-500 text-white font-display text-xs sm:text-sm shadow-sm">태블릿 · 스마트폰</span>
+                  <span class="w-15 h-15 p-3 rounded-3xl bg-gradient-to-br from-[#FF8A80] to-amber-400 text-white text-3xl flex items-center justify-center shadow-md">📱</span>
+                  <span class="px-3.5 py-1 rounded-full bg-[#FF8A80] text-white font-display text-xs sm:text-sm">태블릿 · 스마트폰</span>
                 </div>
-                <h2 class="font-display font-bold text-2xl sm:text-3xl text-slate-800">학생 화면 참여</h2>
+                <h3 class="font-display font-bold text-2xl sm:text-3xl text-slate-800">학생 화면 참여</h3>
                 <p class="text-xs sm:text-sm text-slate-600 leading-relaxed break-keep">
-                  회원가입 없이 선생님이 알려주신 <strong>4자리 방 코드</strong>와 <strong>내 이름</strong>만 입력하면 즉시 의견을 보낼 수 있어요!
+                  회원가입 없이 선생님이 알려주신 <strong>4자리 방 코드</strong>와 <strong>내 이름</strong>만 입력하면 바로 의견을 올릴 수 있어요!
                 </p>
               </div>
-              <div class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-rose-400 to-amber-400 text-white font-display text-lg text-center shadow-md group-hover:brightness-105">
-                방 코드로 참여하기 ✏️
-              </div>
-            </button>
-          </div>
 
-          <!-- 하단 동기화 상태 및 배포 안내 버튼 -->
-          <div class="flex flex-wrap items-center justify-center gap-3 text-xs">
-            <span class="px-3.5 py-1.5 rounded-full bg-white/90 border border-slate-200 font-bold text-slate-600 flex items-center gap-1.5 shadow-sm">
-              <span class="w-2.5 h-2.5 rounded-full ${isCloudLive ? 'bg-emerald-500 animate-pulse' : 'bg-amber-400'}"></span>
-              <span>${isCloudLive ? '실시간 클라우드 동기화 준비 완료' : '로컬 브라우저 탭 동기화 모드'}</span>
-            </span>
-            <button type="button" onclick="openModal('deploy-guide-modal')"
-              class="px-3.5 py-1.5 rounded-full bg-white/90 hover:bg-emerald-50 border border-emerald-200 font-bold text-emerald-700 shadow-sm">
-              🚀 Vercel 배포 시 실시간 연동 안내
-            </button>
+              <button type="button" onclick="goStudentEntry()"
+                class="btn-clay w-full py-4 rounded-2xl bg-gradient-to-r from-[#FF8A80] to-amber-400 hover:brightness-105 text-white font-display text-lg sm:text-xl shadow-md border-2 border-white">
+                방 코드 입력하고 입장하기 ✏️
+              </button>
+            </div>
           </div>
         </div>
       `;
     }
 
     /* (2) 학생 입장 화면 */
-    function renderStudentJoinScreen(root) {
-      root.innerHTML = `
-        <div class="flex-1 flex flex-col items-center justify-center px-4 py-6 max-w-md mx-auto w-full space-y-5 animate-pop-in">
+    function renderStudentEntryView(stage) {
+      stage.innerHTML = `
+        <div class="flex-1 flex flex-col items-center justify-center px-4 py-6 max-w-md mx-auto w-full space-y-4 animate-pop-in">
           <div class="w-full flex items-center justify-between">
-            <button type="button" onclick="backToLanding()"
-              class="btn-clay px-3.5 py-2 rounded-full bg-white/90 border border-slate-200 font-display text-xs sm:text-sm text-slate-600 shadow-sm">
+            <button type="button" onclick="goLanding()"
+              class="btn-clay px-3.5 py-2 rounded-full bg-white border border-slate-200 font-display text-xs sm:text-sm text-slate-600 shadow-sm">
               ◀ 처음으로
             </button>
             <span class="px-3 py-1 rounded-full bg-rose-100 text-rose-700 font-display text-xs">📱 학생 참여 입장</span>
@@ -1472,41 +1354,38 @@
           <div class="w-full bg-white/95 rounded-[2.4rem] p-6 sm:p-8 border-4 border-white shadow-2xl space-y-5">
             <div class="text-center space-y-1">
               <div class="text-4xl">🎈</div>
-              <h2 class="font-display font-bold text-2xl sm:text-3xl text-slate-800">See Think Wonder 비주얼 보드 입장</h2>
-              <p class="text-xs sm:text-sm text-slate-500">선생님 화면의 4자리 방 코드를 입력하세요</p>
+              <h2 class="font-display font-bold text-2xl sm:text-3xl text-slate-800">탐구 보드 입장하기</h2>
+              <p class="text-xs sm:text-sm text-slate-500">4자리 방 코드와 내 이름을 입력해 주세요</p>
             </div>
 
-            <!-- 1) 4자리 방 코드 -->
             <div class="space-y-1.5">
               <label class="block font-display text-sm text-slate-700">🔢 4자리 방 코드</label>
-              <input id="stu-room-code-input" type="text" inputmode="numeric" maxlength="4"
-                value="${appState.student.joinCodeInput}"
-                oninput="appState.student.joinCodeInput = this.value.replace(/[^0-9]/g, '')"
+              <input id="stu-code-input" type="text" inputmode="numeric" maxlength="4"
+                value="${state.student.codeInput}"
+                oninput="state.student.codeInput = this.value.replace(/[^0-9]/g, '')"
                 placeholder="예: 4829"
-                class="w-full px-4 py-3.5 rounded-2xl bg-sky-50/70 border-2 border-sky-200 focus:border-sky-400 outline-none font-display font-bold text-3xl text-center tracking-widest text-slate-800" />
+                class="w-full px-4 py-3.5 rounded-2xl bg-sky-50 border-2 border-sky-200 focus:border-sky-400 outline-none font-display font-bold text-3xl text-center tracking-widest text-slate-800" />
             </div>
 
-            <!-- 2) 학생 이름 또는 번호+이름 -->
             <div class="space-y-1.5">
               <label class="block font-display text-sm text-slate-700">🏷️ 내 이름 (또는 번호+이름)</label>
               <input id="stu-name-input" type="text" maxlength="12"
-                value="${appState.student.name}"
-                oninput="appState.student.name = this.value"
-                onkeydown="if(event.key==='Enter') submitStudentJoin()"
-                placeholder="예: 3번 김민준 / 1모둠"
+                value="${state.student.name}"
+                oninput="state.student.name = this.value"
+                onkeydown="if(event.key==='Enter') submitStudentEntry()"
+                placeholder="예: 5번 김서연"
                 class="w-full px-4 py-3 rounded-2xl bg-slate-50 border-2 border-slate-200 focus:border-rose-400 outline-none font-display text-xl text-center text-slate-800" />
             </div>
 
-            <!-- 3) 내 생각 카드 포스트잇 색상 고르기 -->
             <div class="space-y-2">
-              <label class="block font-display text-sm text-slate-700">🎨 내 생각 카드 색깔 고르기</label>
+              <label class="block font-display text-sm text-slate-700">🎨 내 포스트잇 색깔 고르기</label>
               <div class="grid grid-cols-5 gap-2">
-                ${NOTE_COLORS.map(c => {
-                  const selected = appState.student.colorId === c.id;
+                ${STICKY_COLORS.map(c => {
+                  const sel = state.student.colorId === c.id;
                   return `
-                    <button type="button" onclick="appState.student.colorId='${c.id}'; renderApp();"
+                    <button type="button" onclick="state.student.colorId='${c.id}'; renderApp();"
                       class="btn-clay py-2.5 rounded-2xl border-2 flex flex-col items-center justify-center gap-0.5 ${
-                        selected ? `${c.bg} ring-4 ring-sky-200 scale-105 shadow` : 'bg-white border-slate-200 opacity-75'
+                        sel ? `${c.cardCls} ring-4 ring-sky-200 scale-105 shadow` : 'bg-white border-slate-200 opacity-75'
                       }">
                       <span class="text-xl leading-none">${c.icon}</span>
                       <span class="text-[10px] font-bold text-slate-600">${c.name}</span>
@@ -1516,8 +1395,8 @@
               </div>
             </div>
 
-            <button type="button" onclick="submitStudentJoin()"
-              class="btn-clay w-full py-4 rounded-2xl bg-gradient-to-r from-sky-400 via-emerald-400 to-rose-400 text-white font-display font-bold text-xl shadow-xl border-2 border-white">
+            <button type="button" onclick="submitStudentEntry()"
+              class="btn-clay w-full py-4 rounded-2xl bg-gradient-to-r from-[#FF8A80] via-amber-400 to-[#7CC6FE] text-white font-display font-bold text-xl shadow-xl border-2 border-white">
               입장하기 🚀
             </button>
           </div>
@@ -1526,137 +1405,67 @@
     }
 
     /* (3) 교사 화면 (전자칠판 메인 보드) */
-    function renderTeacherScreen(root) {
-      const students = appState.connectedStudents || [];
-      const starredCards = appState.cards.filter(c => c.starred);
-      const tState = appState.teacher;
+    function renderTeacherView(stage) {
+      const cards = getCardsArray();
+      const starredCards = cards.filter(c => c.starred);
+      const quadrants = state.roomData.quadrants || [true, true, true, true];
+      const tState = state.teacher;
 
-      root.innerHTML = `
-        <!-- 상단 교사 컨트롤 헤더 -->
-        <header class="no-print sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b-2 border-sky-100 shadow-sm">
-          <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
-            <!-- 좌측: 로고 + 방 코드 배지 -->
-            <div class="flex items-center gap-2.5">
-              <button onclick="backToLanding()" title="역할 선택으로 돌아가기"
-                class="w-10 h-10 rounded-2xl bg-gradient-to-br from-sky-400 to-emerald-400 text-white text-xl flex items-center justify-center shadow border-2 border-white">
-                🧠
-              </button>
-              <div>
-                <div class="flex items-center gap-2 flex-wrap">
-                  <span class="font-display font-bold text-base sm:text-xl stw-title-grad">See Think Wonder 비주얼 보드</span>
-                  <button onclick="openInviteModal()"
-                    class="btn-clay px-3 py-0.5 rounded-full bg-slate-800 text-amber-300 font-display text-xs sm:text-sm shadow-sm">
-                    방 코드: <strong class="tracking-wider text-white">${appState.roomCode}</strong>
+      stage.innerHTML = `
+        <!-- 교사 전용 컨트롤 바 -->
+        <div class="no-print bg-gradient-to-r from-[#E0F2FE]/90 via-[#DCFCE7]/80 to-[#FFE4E6]/90 border-b border-amber-200/70">
+          <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
+            <!-- 실시간 단계 잠금 버튼 4종 -->
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="font-display text-xs text-slate-600 mr-1">🎬 단계 공개 조절:</span>
+              ${STAGE_BUTTONS.map(b => {
+                const active = Number(state.roomData.stage) === b.stage;
+                return `
+                  <button type="button" onclick="setTeacherStage(${b.stage})"
+                    class="btn-clay px-3 py-1.5 rounded-full font-display text-xs sm:text-sm transition ${
+                      active
+                        ? 'bg-slate-800 text-amber-300 shadow-md scale-[1.02]'
+                        : 'bg-white/95 text-slate-600 hover:bg-white border border-slate-200'
+                    }">
+                    ${b.label}
                   </button>
-                </div>
-                <p class="hidden sm:block text-[11px] font-bold text-slate-400">흥부쌤의 비주얼 보드 · 학생 의견이 실시간으로 모입니다</p>
-              </div>
-                <p class="hidden sm:block text-[11px] font-bold text-slate-400">교사 진행 보드 · 학생 의견이 실시간으로 모입니다</p>
-              </div>
+                `;
+              }).join('')}
             </div>
 
-            <!-- 우측: 접속 학생 수 + QR 초대 + 유틸리티 버튼 -->
-            <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 relative">
-              <!-- 접속 학생 인원 배지 & 명단 팝오버 -->
-              <div class="relative">
-                <button type="button" onclick="appState.teacher.showStudentPopover = !appState.teacher.showStudentPopover; renderApp();"
-                  class="btn-clay px-3.5 py-2 rounded-full bg-emerald-50 hover:bg-emerald-100 border-2 border-emerald-200 text-emerald-800 font-display text-xs sm:text-sm flex items-center gap-1.5 shadow-sm">
-                  <span>접속 학생 ${students.length}명</span>
-                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                </button>
-
-                ${tState.showStudentPopover ? `
-                  <div class="absolute right-0 mt-2 w-64 bg-white rounded-3xl shadow-2xl border-2 border-emerald-200 p-4 z-40 space-y-2 animate-pop-in">
-                    <div class="flex items-center justify-between border-b border-slate-100 pb-1.5">
-                      <span class="font-display text-sm text-slate-800">🟢 현재 참여 중인 학생</span>
-                      <button onclick="appState.teacher.showStudentPopover=false; renderApp();" class="text-xs text-slate-400 font-bold">✕</button>
-                    </div>
-                    <div class="flex flex-wrap gap-1.5 max-h-40 overflow-y-auto">
-                      ${students.length ? students.map(s => {
-                        const cObj = getNoteColorObj(s.colorId);
-                        return `<span class="px-2.5 py-1 rounded-full text-xs font-bold border ${cObj.bg} text-slate-700">${cObj.icon} ${s.name}</span>`;
-                      }).join('') : `<span class="text-xs text-slate-400 py-2">아직 입장한 학생이 없습니다.</span>`}
-                    </div>
-                  </div>
-                ` : ''}
-              </div>
-
+            <!-- 우측 도구 버튼 모음 -->
+            <div class="flex flex-wrap items-center gap-1.5">
               <button type="button" onclick="openInviteModal()"
-                class="btn-clay px-3.5 py-2 rounded-full bg-gradient-to-r from-sky-400 to-indigo-500 text-white font-display text-xs sm:text-sm shadow-md border-2 border-white flex items-center gap-1">
-                <span>📱</span>
-                <span>QR·방 코드 초대</span>
+                class="btn-clay px-3.5 py-1.5 rounded-full bg-gradient-to-r from-sky-400 to-blue-500 text-white font-display text-xs sm:text-sm shadow border-2 border-white">
+                📱 QR코드 · 방 코드 초대
               </button>
 
               <button type="button" onclick="openModal('tips-modal')"
-                class="btn-clay px-3 py-2 rounded-full bg-amber-100 hover:bg-amber-200 border border-amber-300 text-amber-900 font-display text-xs sm:text-sm">
-                💡 발문 팁
+                class="btn-clay px-3 py-1.5 rounded-full bg-amber-100 hover:bg-amber-200 border border-amber-300 text-amber-900 font-display text-xs sm:text-sm">
+                💡 수업 발문 팁
               </button>
 
-              <button type="button" onclick="downloadBoardPNG()"
-                class="btn-clay px-3 py-2 rounded-full bg-white hover:bg-sky-50 border border-slate-200 text-slate-700 font-display text-xs sm:text-sm">
-                🖼️ 비주얼 보드 저장
+              <button type="button" onclick="exportBoardToPNG()"
+                class="btn-clay px-3 py-1.5 rounded-full bg-white hover:bg-sky-50 border border-slate-200 text-slate-700 font-display text-xs sm:text-sm">
+                🖼️ 보드 이미지 저장
               </button>
 
-              <button type="button" onclick="window.print()"
-                class="btn-clay hidden md:flex px-3 py-2 rounded-full bg-white hover:bg-emerald-50 border border-slate-200 text-slate-700 font-display text-xs sm:text-sm items-center gap-1">
-                <span>🖨️</span>
-                <span>인쇄</span>
-              </button>
-
-              <button type="button" onclick="openSampleModal()"
-                class="btn-clay px-3 py-2 rounded-full bg-white hover:bg-rose-50 border border-slate-200 text-slate-600 font-display text-xs sm:text-sm">
-                🔄 샘플/비우기
+              <button type="button" onclick="requestClearBoardCards()"
+                class="btn-clay px-3 py-1.5 rounded-full bg-white hover:bg-rose-50 border border-slate-200 text-rose-600 font-display text-xs sm:text-sm">
+                🧹 카드 비우기
               </button>
             </div>
           </div>
+        </div>
 
-          <!-- 실시간 단계 공개 조절 컨트롤 바 -->
-          <div class="bg-gradient-to-r from-sky-50/90 via-emerald-50/80 to-purple-50/90 border-t border-sky-100">
-            <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-2">
-              <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-                <span class="font-display text-xs text-slate-600 shrink-0 mr-1">🎬 학생 화면 단계 열기:</span>
-                ${STAGE_MODES.map(m => {
-                  const active = appState.room.stageMode === m.id;
-                  return `
-                    <button type="button" onclick="changeTeacherStageMode('${m.id}')"
-                      class="btn-clay shrink-0 px-3.5 py-1.5 rounded-full font-display text-xs sm:text-sm transition ${
-                        active
-                          ? 'bg-slate-800 text-amber-300 shadow-md scale-[1.02]'
-                          : 'bg-white/95 text-slate-600 hover:bg-white border border-slate-200'
-                      }">
-                      ${m.label}
-                    </button>
-                  `;
-                }).join('')}
-              </div>
-
-              <div class="flex items-center gap-2">
-                <button type="button" onclick="toggleAllowLikes()"
-                  class="btn-clay px-3 py-1 rounded-full font-display text-xs border transition ${
-                    appState.room.allowLikes
-                      ? 'bg-rose-100 border-rose-300 text-rose-700'
-                      : 'bg-white border-slate-200 text-slate-400'
-                  }">
-                  ${appState.room.allowLikes ? '❤️ 학생 공감 허용 중' : '🤍 학생 공감 잠금'}
-                </button>
-                <button type="button" onclick="openModal('deploy-guide-modal')"
-                  class="hidden sm:inline-block text-[11px] font-bold text-slate-400 hover:text-sky-600 underline">
-                  배포 연동 안내
-                </button>
-              </div>
-            </div>
-          </div>
-        </header>
-
-        <!-- 교사 메인 스테이지 -->
-        <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-5 space-y-6">
-          <!-- 1) 핵심 탐구 질문 하이라이트 배너 (선정된 질문이 있을 때 최상단 노출) -->
+        <div class="max-w-7xl w-full mx-auto px-3 sm:px-6 py-5 space-y-6">
+          <!-- 1) 핵심 탐구 질문 하이라이트 배너 -->
           ${starredCards.length ? `
-            <section class="bg-gradient-to-r from-amber-100/95 via-yellow-50 to-purple-100/95 rounded-[2rem] p-4 sm:p-5 border-4 border-white shadow-lg space-y-2.5 animate-pop-in">
+            <section class="bg-gradient-to-r from-amber-100 via-yellow-50 to-purple-100 rounded-[2rem] p-4 sm:p-5 border-4 border-white shadow-lg space-y-2.5 animate-pop-in">
               <div class="flex items-center justify-between">
                 <div class="flex items-center gap-2">
                   <span class="text-2xl">⭐</span>
-                  <h2 class="font-display font-bold text-lg sm:text-xl text-slate-800">우리 반 핵심 탐구 질문 (Key Wonders)</h2>
+                  <h2 class="font-display font-bold text-lg sm:text-xl text-slate-800">우리 반 핵심 탐구 질문 (Key Questions)</h2>
                 </div>
                 <span class="px-3 py-0.5 rounded-full bg-white text-purple-800 font-display text-xs shadow-sm">${starredCards.length}개 선정</span>
               </div>
@@ -1675,37 +1484,36 @@
             </section>
           ` : ''}
 
-          <!-- 2) 상단 탐구 자료 스테이지 & 교사 직접 입력/필터 -->
+          <!-- 2) 상단 탐구 자료 스테이지 & 교사 직접 카드 추가 -->
           <section class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-            <!-- 왼쪽 (7칸): 공유 탐구 자료 & 관찰 도구 -->
-            <div id="teacher-stim-dropzone"
-              class="lg:col-span-7 bg-white/95 rounded-[2.2rem] p-4 sm:p-5 border-4 border-white shadow-xl flex flex-col justify-between gap-3 transition-all">
+            <!-- 왼쪽 (7칸): 탐구 이미지 + 돋보기 + 4분할 부분 관찰 -->
+            <div class="lg:col-span-7 bg-white/95 rounded-[2.2rem] p-4 sm:p-5 border-4 border-white shadow-xl flex flex-col justify-between gap-3">
               <div class="no-print flex flex-wrap items-center justify-between gap-2">
                 <div class="flex flex-wrap items-center gap-1.5">
-                  <label class="btn-tactile cursor-pointer px-3.5 py-1.5 rounded-full bg-sky-100 hover:bg-sky-200 text-sky-900 font-display text-xs sm:text-sm flex items-center gap-1">
-                    <input type="file" accept="image/*" class="hidden" onchange="if(this.files[0]) handleTeacherImageFile(this.files[0]); this.value='';" />
+                  <label class="btn-clay cursor-pointer px-3.5 py-1.5 rounded-full bg-sky-100 hover:bg-sky-200 text-sky-900 font-display text-xs sm:text-sm flex items-center gap-1">
+                    <input type="file" accept="image/*" class="hidden" onchange="if(this.files[0]) handleTeacherUploadImage(this.files[0]); this.value='';" />
                     <span>📷</span>
-                    <span>사진 올리기</span>
+                    <span>사진 업로드</span>
                   </label>
-                  <button type="button" onclick="openModal('url-modal')"
-                    class="btn-clay px-3 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-display text-xs sm:text-sm">
-                    🔗 URL 입력
+                  <button type="button" onclick="openModal('material-modal')"
+                    class="btn-clay px-3 py-1.5 rounded-full bg-amber-100 hover:bg-amber-200 text-amber-900 font-display text-xs sm:text-sm">
+                    🎨 샘플 · URL 선택
                   </button>
                 </div>
 
-                <!-- 관찰 도구: 돋보기 탐색 & 4분할 부분 관찰 -->
+                <!-- 돋보기 & 4분할 부분 관찰 토글 -->
                 <div class="flex items-center gap-1.5">
-                  <button type="button" onclick="toggleObsTool('magnifier')"
+                  <button type="button" onclick="toggleMagnifierTool()"
                     class="btn-clay px-3 py-1.5 rounded-full font-display text-xs sm:text-sm border transition ${
-                      tState.obsTool === 'magnifier'
+                      tState.magnifierOn
                         ? 'bg-amber-400 border-amber-500 text-slate-900 shadow'
                         : 'bg-slate-50 border-slate-200 text-slate-600 hover:bg-amber-50'
                     }">
                     🔍 돋보기 탐색
                   </button>
-                  <button type="button" onclick="toggleObsTool('quadrants')"
+                  <button type="button" onclick="toggleQuadrantMode()"
                     class="btn-clay px-3 py-1.5 rounded-full font-display text-xs sm:text-sm border transition ${
-                      tState.obsTool === 'quadrants'
+                      tState.quadrantModeOn
                         ? 'bg-indigo-500 border-indigo-600 text-white shadow'
                         : 'bg-slate-50 border-slate-200 text-slate-600 hover:bg-indigo-50'
                     }">
@@ -1714,65 +1522,67 @@
                 </div>
               </div>
 
-              <!-- 중앙 이미지 프레임 -->
+              <!-- 이미지 뷰포트 -->
               <div class="relative w-full aspect-[16/10] rounded-3xl overflow-hidden bg-slate-100 border-2 border-slate-200/80 select-none touch-none flex items-center justify-center">
-                <img src="${appState.room.imageUrl}" alt="탐구 자료" class="w-full h-full object-contain" />
+                ${state.roomData.imageUrl
+                  ? `<img src="${state.roomData.imageUrl}" alt="탐구 자료" class="w-full h-full object-contain" />`
+                  : `<div class="text-slate-400 font-display text-lg">탐구 자료를 선택해 주세요</div>`}
 
-                ${tState.obsTool === 'magnifier' ? `
-                  <div id="teacher-magnifier-mask" class="absolute inset-0 cursor-crosshair"
+                ${tState.magnifierOn ? `
+                  <div id="teacher-magnifier-overlay" class="absolute inset-0 cursor-crosshair"
                     style="background: radial-gradient(circle 95px at 50% 50%, transparent 0%, rgba(15,23,42,0.92) 100%);">
                     <div class="absolute bottom-3 left-1/2 -translate-x-1/2 px-3.5 py-1 rounded-full bg-white/20 backdrop-blur text-white text-xs font-bold pointer-events-none">
-                      👆 마우스나 손가락으로 문질러 자세히 관찰해 보세요!
+                      👆 마우스나 손가락으로 문질러 자세히 살펴보세요!
                     </div>
                   </div>
                 ` : ''}
 
-                ${tState.obsTool === 'quadrants' ? `
+                ${tState.quadrantModeOn ? `
                   <div class="absolute inset-0 grid grid-cols-2 grid-rows-2 gap-1.5 p-1.5">
                     ${[0, 1, 2, 3].map(qIdx => {
-                      const opened = tState.revealedQuadrants[qIdx];
+                      const isCovered = quadrants[qIdx];
                       return `
-                        <button type="button" onclick="toggleQuadrant(${qIdx})"
+                        <button type="button" onclick="toggleSingleQuadrant(${qIdx})"
                           class="rounded-2xl flex flex-col items-center justify-center font-display transition-all duration-300 ${
-                            opened
-                              ? 'opacity-0 pointer-events-none scale-90'
-                              : 'bg-gradient-to-br from-sky-400 via-indigo-400 to-purple-400 text-white border-2 border-white/80 shadow-lg'
+                            !isCovered
+                              ? 'bg-transparent border-2 border-dashed border-white/50 text-white/0 hover:bg-black/15 hover:text-white'
+                              : 'bg-gradient-to-br from-[#FFB5A7] via-[#FDE68A] to-[#7CC6FE] text-slate-800 border-2 border-white shadow-lg'
                           }">
-                          <span class="text-3xl font-bold">${qIdx + 1}번 조각</span>
-                          <span class="text-xs font-sans font-bold mt-1 opacity-90">터치하여 열기</span>
+                          <span class="text-3xl font-bold">${qIdx + 1}</span>
+                          <span class="text-xs font-sans font-bold mt-1">${isCovered ? '터치하여 열기' : '다시 가리기'}</span>
                         </button>
                       `;
                     }).join('')}
                   </div>
-                  ${tState.revealedQuadrants.some(v => !v) ? `
-                    <button type="button" onclick="revealAllQuadrants()"
+                  ${quadrants.some(v => v) ? `
+                    <button type="button" onclick="openAllQuadrants()"
                       class="no-print absolute bottom-3 right-3 px-3.5 py-1.5 rounded-full bg-white/95 text-indigo-700 font-display text-xs shadow-lg border border-indigo-200">
-                      ✨ 전체 한 번에 열기
+                      ✨ 4칸 모두 열기
                     </button>
                   ` : ''}
                 ` : ''}
               </div>
             </div>
 
-            <!-- 오른쪽 (5칸): 탐구 주제 편집 + 교사 빠른 카드 추가 & 필터 -->
+            <!-- 오른쪽 (5칸): 탐구 주제 편집 & 교사 빠른 의견 등록 -->
             <div class="lg:col-span-5 bg-white/95 rounded-[2.2rem] p-4 sm:p-5 border-4 border-white shadow-xl flex flex-col justify-between gap-4">
-              <!-- 탐구 주제 & 안내 발문 -->
-              <div class="bg-[#FFFDF7] rounded-3xl p-4 border-2 border-amber-200/80 space-y-2">
-                <div class="text-xs font-extrabold text-amber-700">📌 탐구 주제 & 안내 발문 (수정 시 학생 화면에도 즉시 반영)</div>
-                <input type="text" value="${appState.room.title}"
-                  onchange="RealtimeBackend.updateRoom(appState.roomCode, { title: this.value })"
-                  class="w-full bg-transparent font-display font-bold text-xl sm:text-2xl text-slate-800 outline-none border-b border-transparent focus:border-amber-400 pb-0.5" />
-                <textarea rows="2"
-                  onchange="RealtimeBackend.updateRoom(appState.roomCode, { prompt: this.value })"
-                  class="w-full bg-transparent text-xs sm:text-sm text-slate-600 outline-none resize-none leading-relaxed">${appState.room.prompt}</textarea>
+              <div class="bg-[#FFFDF9] rounded-3xl p-4 border-2 border-amber-200/80 space-y-2">
+                <div class="text-xs font-extrabold text-amber-700">📌 오늘의 탐구 주제 (수정 시 학생 화면에도 즉시 반영)</div>
+                <input type="text" value="${state.roomData.topic}"
+                  onchange="syncRoomPatch({ topic: this.value })"
+                  placeholder="탐구 주제를 입력하세요..."
+                  class="w-full bg-transparent font-display font-bold text-xl sm:text-2xl text-slate-800 outline-none border-b border-amber-200 focus:border-amber-500 pb-1" />
+                <p class="text-xs text-slate-500 leading-relaxed">
+                  현재 총 <strong class="text-sky-600">${cards.length}개</strong>의 의견 카드가 실시간으로 모여 있습니다.
+                </p>
               </div>
 
-              <!-- 교사 전자칠판 직접 의견 추가 (학생 발표 받아적기용) -->
+              <!-- 교사 전자칠판 직접 의견 추가 -->
               <div class="no-print bg-slate-50/90 rounded-3xl p-4 border-2 border-slate-200/80 space-y-2.5">
                 <div class="font-display text-sm sm:text-base text-slate-800">✍️ 전자칠판에서 바로 카드 추가하기</div>
                 <div class="grid grid-cols-3 gap-1.5">
                   ${COLUMNS.map(c => `
-                    <button type="button" onclick="appState.teacher.quickCol='${c.key}'; renderApp();"
+                    <button type="button" onclick="state.teacher.quickCol='${c.key}'; renderApp();"
                       class="py-1.5 rounded-xl font-display text-xs border transition ${
                         tState.quickCol === c.key ? `${c.headerBg} text-white border-white shadow` : 'bg-white border-slate-200 text-slate-600'
                       }">
@@ -1782,55 +1592,38 @@
                 </div>
                 <div class="flex gap-2">
                   <input id="teacher-quick-input" type="text" value="${tState.quickText}"
-                    oninput="appState.teacher.quickText = this.value"
-                    onkeydown="if(event.key==='Enter') submitTeacherQuickCard()"
-                    placeholder="발표 내용을 바로 적어 보드에 붙이세요..."
+                    oninput="state.teacher.quickText = this.value"
+                    onkeydown="if(event.key==='Enter') submitTeacherDirectCard()"
+                    placeholder="학생 발표 내용을 바로 적어 보드에 붙이세요..."
                     class="flex-1 px-3.5 py-2.5 rounded-2xl bg-white border border-slate-200 focus:border-sky-400 outline-none text-sm" />
-                  <button type="button" onclick="submitTeacherQuickCard()"
+                  <button type="button" onclick="submitTeacherDirectCard()"
                     class="btn-clay px-4 py-2.5 rounded-2xl bg-slate-800 text-white font-display text-sm shadow">
                     등록
                   </button>
                 </div>
               </div>
-
-              <!-- 학생/키워드 필터 바 -->
-              <div class="no-print flex items-center gap-2">
-                <input type="text" value="${tState.filterText}"
-                  oninput="appState.teacher.filterText = this.value; renderApp();"
-                  placeholder="🔍 학생 이름 또는 단어 검색..."
-                  class="flex-1 px-3.5 py-2 rounded-2xl bg-slate-50 border border-slate-200 focus:border-sky-400 outline-none text-xs sm:text-sm" />
-                ${tState.filterText ? `
-                  <button onclick="appState.teacher.filterText=''; renderApp();" class="px-3 py-2 rounded-2xl bg-slate-200 text-xs font-bold">초기화</button>
-                ` : ''}
-              </div>
             </div>
           </section>
 
           <!-- 3) 3단 실시간 사고 가시화 보드 (See · Think · Wonder) -->
-          <section class="print-grid-3 grid grid-cols-1 lg:grid-cols-3 gap-5 items-start">
-            ${COLUMNS.map((col, colIdx) => renderTeacherColumn(col, colIdx)).join('')}
+          <section class="print-cols-3 grid grid-cols-1 lg:grid-cols-3 gap-5 items-start">
+            ${COLUMNS.map((col, colIdx) => renderTeacherColumn(col, colIdx, cards)).join('')}
           </section>
-        </main>
+        </div>
       `;
 
-      bindTeacherInteractions();
+      bindMagnifierListener();
     }
 
-    function renderTeacherColumn(col, colIdx) {
-      const keyword = (appState.teacher.filterText || '').trim().toLowerCase();
-      const colCards = appState.cards.filter(c => {
-        if (c.col !== col.key) return false;
-        if (!keyword) return true;
-        return `${c.author} ${c.text}`.toLowerCase().includes(keyword);
-      });
-      const unlocked = isStageUnlocked(col.key);
+    function renderTeacherColumn(col, colIdx, allCards) {
+      const colCards = allCards.filter(c => c.col === col.key);
+      const unlocked = isColumnUnlocked(col.key);
 
       return `
         <div class="relative ${col.bg} rounded-[2.2rem] border-4 ${col.border} shadow-xl overflow-hidden flex flex-col min-h-[420px]">
-          <!-- 칼럼 헤더 -->
           <div class="${col.headerBg} px-5 py-4 text-white">
             <div class="flex items-center justify-between gap-2">
-              <h3 class="font-display font-bold text-xl sm:text-2xl">${col.title}</h3>
+              <h3 class="font-display font-bold text-lg sm:text-xl">${col.title}</h3>
               <span class="px-3 py-0.5 rounded-full bg-white/25 font-display text-sm">${colCards.length}장</span>
             </div>
             <p class="text-xs font-bold text-white/90 mt-1">${col.subtitle}</p>
@@ -1840,39 +1633,38 @@
             💬 ${col.prompt}
           </div>
 
-          <!-- 카드 리스트 -->
           <div class="p-4 space-y-3 flex-1">
             ${colCards.length ? colCards.map(card => {
-              const noteColor = getNoteColorObj(card.colorId);
+              const sticky = getStickyColorObj(card.colorId);
               return `
                 <article onclick="openSpotlightModal('${card.id}')"
-                  class="cursor-pointer rounded-3xl p-4 border-2 ${noteColor.bg} shadow-sm hover:shadow-md transition space-y-2.5 animate-pop-in">
-                  <!-- 상단 작성자 & 교사 제어 버튼 -->
+                  class="cursor-pointer rounded-3xl p-4 border-2 ${sticky.cardCls} shadow-sm hover:shadow-md transition space-y-2.5 animate-pop-in">
                   <div class="flex items-center justify-between gap-1.5">
-                    <span class="px-2.5 py-0.5 rounded-full bg-white/90 font-display text-xs text-slate-700 shadow-sm">
-                      ${noteColor.icon} ${card.author}
-                    </span>
+                    <div class="flex items-center gap-1.5">
+                      <span class="px-2.5 py-0.5 rounded-full bg-white/90 font-display text-xs text-slate-700 shadow-sm">
+                        ${sticky.icon} ${card.author}
+                      </span>
+                      <span class="text-[10px] font-bold text-slate-400">${formatTimeShort(card.createdAt)}</span>
+                    </div>
 
                     <div class="no-print flex items-center gap-1">
                       ${colIdx > 0 ? `
-                        <button type="button" onclick="event.stopPropagation(); moveCardColumn('${card.id}', -1)" title="왼쪽 칸으로 이동"
+                        <button type="button" onclick="event.stopPropagation(); moveCardColumn('${card.id}', -1)" title="왼쪽 칸으로"
                           class="w-7 h-7 rounded-full bg-white hover:bg-slate-100 text-slate-600 font-bold text-xs shadow-sm">◀</button>
                       ` : ''}
                       ${colIdx < 2 ? `
-                        <button type="button" onclick="event.stopPropagation(); moveCardColumn('${card.id}', 1)" title="오른쪽 칸으로 이동"
+                        <button type="button" onclick="event.stopPropagation(); moveCardColumn('${card.id}', 1)" title="오른쪽 칸으로"
                           class="w-7 h-7 rounded-full bg-white hover:bg-slate-100 text-slate-600 font-bold text-xs shadow-sm">▶</button>
                       ` : ''}
-                      <button type="button" onclick="event.stopPropagation(); removeCard('${card.id}')" title="삭제"
+                      <button type="button" onclick="event.stopPropagation(); deleteCardById('${card.id}')" title="삭제"
                         class="w-7 h-7 rounded-full bg-white hover:bg-rose-100 text-rose-500 font-bold text-xs shadow-sm">🗑️</button>
                     </div>
                   </div>
 
-                  <!-- 카드 내용 -->
                   <p class="font-bold text-base sm:text-lg text-slate-800 leading-snug break-keep">
                     ${card.text}
                   </p>
 
-                  <!-- 하단 공감 · 핵심 질문 · 확대 버튼 -->
                   <div class="no-print pt-2 border-t border-black/5 flex items-center justify-between gap-2">
                     <div class="flex items-center gap-1.5">
                       <button type="button" onclick="event.stopPropagation(); toggleCardLike('${card.id}')"
@@ -1889,32 +1681,31 @@
                       </button>
                     </div>
 
-                    <span class="px-2.5 py-1 rounded-full bg-white/80 text-slate-600 font-display text-[11px]">
-                      🔍 확대
+                    <span class="px-2.5 py-1 rounded-full bg-white/85 text-slate-600 font-display text-[11px]">
+                      🔍 확대 발표
                     </span>
                   </div>
                 </article>
               `;
             }).join('') : `
               <div class="h-44 rounded-3xl border-2 border-dashed border-slate-300/80 bg-white/50 flex flex-col items-center justify-center text-center p-4 text-slate-400">
-                <span class="text-3xl mb-1">${col.title.split(' ')[0]}</span>
+                <span class="text-3xl mb-1">${col.shortTitle.split(' ')[0]}</span>
                 <p class="font-display text-base">학생들의 의견을 기다리고 있어요</p>
-                <p class="text-xs mt-0.5">학생들이 태블릿에서 제출하면 여기에 실시간으로 나타납니다!</p>
+                <p class="text-xs mt-0.5">학생 태블릿에서 제출하면 실시간으로 나타납니다!</p>
               </div>
             `}
           </div>
 
-          <!-- 단계 잠금 커튼 -->
           ${!unlocked ? `
-            <div class="locked-curtain absolute inset-0 z-20 bg-slate-900/75 backdrop-blur-md flex flex-col items-center justify-center p-6 text-center text-white space-y-4">
+            <div class="no-print absolute inset-0 z-20 bg-slate-900/75 backdrop-blur-md flex flex-col items-center justify-center p-6 text-center text-white space-y-4">
               <div class="w-16 h-16 rounded-3xl bg-white/15 flex items-center justify-center text-4xl">🔒</div>
               <div class="space-y-1">
                 <div class="font-display font-bold text-2xl">${col.shortTitle} 단계 잠금 중</div>
                 <p class="text-xs sm:text-sm text-slate-200 break-keep">
-                  학생 태블릿에서도 이 단계는 잠겨 있습니다. 앞 단계 토의를 마친 뒤 열어주세요!
+                  학생 태블릿에서도 이 단계는 잠겨 있습니다. 앞 단계 토의 후 열어주세요!
                 </p>
               </div>
-              <button type="button" onclick="changeTeacherStageMode('${col.key}')"
+              <button type="button" onclick="setTeacherStage(${col.stageReq})"
                 class="btn-clay px-5 py-2.5 rounded-full bg-amber-400 hover:bg-amber-300 text-slate-900 font-display text-sm sm:text-base shadow-lg">
                 🔓 지금 이 단계 열기
               </button>
@@ -1924,110 +1715,89 @@
       `;
     }
 
-    function bindTeacherInteractions() {
-      const dz = document.getElementById('teacher-stim-dropzone');
-      if (dz) {
-        dz.addEventListener('dragover', (e) => {
-          if (e.dataTransfer?.types?.includes('Files')) {
-            e.preventDefault();
-            dz.classList.add('stim-drop-active');
-          }
-        });
-        dz.addEventListener('dragleave', () => dz.classList.remove('stim-drop-active'));
-        dz.addEventListener('drop', (e) => {
-          if (e.dataTransfer?.files?.length) {
-            e.preventDefault();
-            dz.classList.remove('stim-drop-active');
-            handleTeacherImageFile(e.dataTransfer.files[0]);
-          }
-        });
-      }
-
-      const mask = document.getElementById('teacher-magnifier-mask');
-      if (mask) {
-        const moveSpot = (clientX, clientY) => {
-          const rect = mask.getBoundingClientRect();
-          const x = ((clientX - rect.left) / rect.width) * 100;
-          const y = ((clientY - rect.top) / rect.height) * 100;
-          mask.style.background = `radial-gradient(circle 95px at ${x}% ${y}%, transparent 0%, rgba(15,23,42,0.92) 100%)`;
-        };
-        mask.addEventListener('mousemove', (e) => moveSpot(e.clientX, e.clientY));
-        mask.addEventListener('touchmove', (e) => {
-          e.preventDefault();
-          if (e.touches[0]) moveSpot(e.touches[0].clientX, e.touches[0].clientY);
-        }, { passive: false });
-      }
+    function bindMagnifierListener() {
+      const overlay = document.getElementById('teacher-magnifier-overlay');
+      if (!overlay) return;
+      const moveLens = (clientX, clientY) => {
+        const rect = overlay.getBoundingClientRect();
+        const x = ((clientX - rect.left) / rect.width) * 100;
+        const y = ((clientY - rect.top) / rect.height) * 100;
+        overlay.style.background = `radial-gradient(circle 95px at ${x}% ${y}%, transparent 0%, rgba(15,23,42,0.92) 100%)`;
+      };
+      overlay.addEventListener('mousemove', (e) => moveLens(e.clientX, e.clientY));
+      overlay.addEventListener('touchmove', (e) => {
+        e.preventDefault();
+        if (e.touches[0]) moveLens(e.touches[0].clientX, e.touches[0].clientY);
+      }, { passive: false });
     }
 
-    /* (4) 학생 실시간 참여 화면 (태블릿 / 스마트폰) */
-    function renderStudentBoardScreen(root) {
-      const stu = appState.student;
-      const myColor = getNoteColorObj(stu.colorId);
+    /* (4) 학생 실시간 참여 화면 */
+    function renderStudentBoardView(stage) {
+      const stu = state.student;
+      const mySticky = getStickyColorObj(stu.colorId);
       const activeCol = COLUMNS.find(c => c.key === stu.activeTab) || COLUMNS[0];
-      const unlocked = isStageUnlocked(stu.activeTab);
+      const unlocked = isColumnUnlocked(stu.activeTab);
+      const quadrants = state.roomData.quadrants || [false, false, false, false];
+      const hasHiddenQuadrants = quadrants.some(v => v);
 
-      const myUid = RealtimeBackend.user?.uid;
-      const myCards = appState.cards.filter(c => c.authorUid === myUid || c.author === stu.name);
-      const visibleFeedCards = appState.cards.filter(c => isStageUnlocked(c.col));
+      const allCards = getCardsArray();
+      const myCards = allCards.filter(c => c.studentId === stu.studentId || c.author === stu.name);
+      const classmateCards = allCards.filter(c => isColumnUnlocked(c.col));
 
-      root.innerHTML = `
-        <!-- 학생용 슬림 상단 헤더 -->
-        <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b-2 border-sky-100 shadow-sm">
-          <div class="max-w-3xl mx-auto px-3 sm:px-5 py-2.5 flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2 min-w-0">
-              <span class="px-2.5 py-1 rounded-full bg-slate-800 text-amber-300 font-display text-xs shrink-0">방 ${appState.roomCode}</span>
-              <span class="px-3 py-1 rounded-full border ${myColor.bg} font-display text-xs sm:text-sm text-slate-800 truncate">
-                ${myColor.icon} ${stu.name}
+      stage.innerHTML = `
+        <div class="max-w-3xl w-full mx-auto px-3 sm:px-5 py-4 space-y-5">
+          <!-- 1) 동기화된 탐구 자료 & 주제 뷰어 (교사 4분할 커튼 상태 반영) -->
+          <section class="bg-white/95 rounded-[2.2rem] p-4 sm:p-5 border-4 border-white shadow-xl space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <h2 class="font-display font-bold text-lg sm:text-2xl text-slate-800 truncate">
+                ${state.roomData.topic || '오늘의 탐구 자료'}
+              </h2>
+              <span class="px-3 py-1 rounded-full border ${mySticky.cardCls} font-display text-xs text-slate-800 shrink-0">
+                ${mySticky.icon} ${stu.name}
               </span>
             </div>
 
-            <button type="button" onclick="backToLanding()"
-              class="btn-clay px-3 py-1.5 rounded-full bg-slate-100 hover:bg-rose-50 text-slate-600 font-display text-xs shrink-0">
-              나가기
-            </button>
-          </div>
-        </header>
+            <div class="relative w-full aspect-[16/10] rounded-3xl overflow-hidden bg-slate-100 border-2 border-slate-200/80 flex items-center justify-center">
+              ${state.roomData.imageUrl
+                ? `<img src="${state.roomData.imageUrl}" alt="탐구 자료" class="w-full h-full object-contain" />`
+                : `<span class="text-slate-400 font-display">선생님이 탐구 자료를 준비 중입니다...</span>`}
 
-        <main class="flex-1 max-w-3xl w-full mx-auto px-3 sm:px-5 py-4 space-y-5">
-          <!-- 1) 선생님 탐구 자료 미니 뷰어 -->
-          <section class="bg-white/95 rounded-[2rem] p-4 border-4 border-white shadow-lg flex items-center gap-3.5">
-            <div onclick="openStudentZoomImage()"
-              class="relative w-24 h-20 sm:w-32 sm:h-24 rounded-2xl overflow-hidden bg-slate-100 border border-slate-200 shrink-0 cursor-pointer">
-              <img src="${appState.room.imageUrl}" alt="탐구 자료" class="w-full h-full object-cover" />
-              <span class="absolute bottom-1 right-1 px-1.5 py-0.5 rounded-md bg-black/60 text-white text-[10px] font-bold">🔍 확대</span>
-            </div>
-
-            <div class="flex-1 min-w-0 space-y-1">
-              <div class="flex items-center justify-between gap-2">
-                <h2 class="font-display font-bold text-base sm:text-xl text-slate-800 truncate">${appState.room.title}</h2>
-                <button type="button" onclick="openStudentZoomImage()"
-                  class="btn-clay shrink-0 px-2.5 py-1 rounded-full bg-sky-100 text-sky-800 font-display text-xs">
-                  🔍 크게 보기
-                </button>
-              </div>
-              <p class="text-xs sm:text-sm text-slate-500 line-clamp-2 leading-snug break-keep">
-                ${appState.room.prompt}
-              </p>
+              ${hasHiddenQuadrants ? `
+                <div class="absolute inset-0 grid grid-cols-2 grid-rows-2 gap-1 p-1 pointer-events-none">
+                  ${[0, 1, 2, 3].map(qIdx => {
+                    const isCovered = quadrants[qIdx];
+                    return `
+                      <div class="rounded-2xl flex flex-col items-center justify-center font-display transition-all duration-300 ${
+                        !isCovered
+                          ? 'opacity-0'
+                          : 'bg-gradient-to-br from-[#FFB5A7] via-[#FDE68A] to-[#7CC6FE] text-slate-800 border-2 border-white shadow-md'
+                      }">
+                        <span class="text-2xl font-bold">${qIdx + 1}번 조각</span>
+                        <span class="text-[11px] font-sans font-bold">선생님이 곧 열어주실 거예요</span>
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+              ` : ''}
             </div>
           </section>
 
-          <!-- 2) 단계 탭 & 의견 제출 카드 작성기 -->
+          <!-- 2) 동기화된 단계 탭 & 문장 시작 도우미 작성기 -->
           <section class="bg-white/95 rounded-[2.2rem] p-4 sm:p-6 border-4 border-white shadow-xl space-y-4">
-            <!-- 3단계 탭 -->
             <div class="grid grid-cols-3 gap-2">
               ${COLUMNS.map(col => {
                 const isTab = stu.activeTab === col.key;
-                const tabUnlocked = isStageUnlocked(col.key);
+                const tabOpen = isColumnUnlocked(col.key);
                 return `
-                  <button type="button" onclick="selectStudentTab('${col.key}')"
+                  <button type="button" onclick="state.student.activeTab='${col.key}'; renderApp();"
                     class="btn-clay py-2.5 px-2 rounded-2xl font-display text-xs sm:text-base border-2 flex items-center justify-center gap-1 transition ${
                       isTab
                         ? `${col.headerBg} text-white border-white shadow-md scale-[1.02]`
-                        : tabUnlocked
+                        : tabOpen
                           ? 'bg-slate-50 border-slate-200 text-slate-700 hover:bg-white'
-                          : 'bg-slate-100/80 border-slate-200 text-slate-400'
+                          : 'bg-slate-100 border-slate-200 text-slate-400'
                     }">
-                    <span>${tabUnlocked ? '' : '🔒'}</span>
+                    <span>${tabOpen ? '' : '🔒'}</span>
                     <span>${col.shortTitle}</span>
                   </button>
                 `;
@@ -2035,18 +1805,17 @@
             </div>
 
             ${unlocked ? `
-              <!-- 열린 단계: 작성 폼 표시 -->
               <div class="space-y-3 animate-pop-in">
                 <div class="p-3 rounded-2xl ${activeCol.bg} border ${activeCol.border} text-xs sm:text-sm font-bold text-slate-700">
                   💬 ${activeCol.prompt}
                 </div>
 
-                <!-- 문장 시작 도우미 칩 -->
+                <!-- 한국어 문장 시작 도우미 칩 -->
                 <div class="space-y-1.5">
                   <div class="text-[11px] font-bold text-slate-400">✨ 문장 시작 도우미 (누르면 입력창에 들어가요)</div>
                   <div class="flex flex-wrap gap-1.5">
                     ${activeCol.starters.map(st => `
-                      <button type="button" onclick="insertStudentStarter('${st}')"
+                      <button type="button" onclick="insertStarterPhrase('${st}')"
                         class="btn-clay px-3 py-1.5 rounded-full text-xs font-bold ${activeCol.badgeBg} hover:brightness-95">
                         + ${st}
                       </button>
@@ -2054,33 +1823,28 @@
                   </div>
                 </div>
 
-                <textarea id="stu-draft-textarea" rows="3"
-                  oninput="appState.student.draftText = this.value"
+                <textarea id="stu-opinion-textarea" rows="3"
+                  oninput="state.student.draftText = this.value"
                   placeholder="여기에 내 생각을 또박또박 적어보세요..."
                   class="w-full p-3.5 rounded-2xl bg-slate-50 border-2 border-slate-200 focus:border-sky-400 outline-none text-base font-medium resize-none">${stu.draftText}</textarea>
 
-                <button type="button" onclick="submitStudentCard()"
+                <button type="button" onclick="submitStudentOpinion()"
                   class="btn-clay w-full py-4 rounded-2xl ${activeCol.headerBg} text-white font-display font-bold text-lg sm:text-xl shadow-lg border-2 border-white">
-                  🚀 보드에 의견 올리기
+                  🚀 보드에 내 의견 올리기
                 </button>
               </div>
             ` : `
-              <!-- 잠긴 단계 안내 화면 -->
               <div class="py-10 px-4 rounded-3xl bg-slate-50 border-2 border-dashed border-slate-200 text-center space-y-2">
                 <div class="text-4xl">🔒</div>
-                <div class="font-display font-bold text-xl text-slate-700">선생님이 곧 열어주실 거예요!</div>
-                <p class="text-xs sm:text-sm text-slate-500 break-keep">
-                  지금은 열려 있는 앞 단계 탭을 눌러 내 생각을 먼저 올려보아요 ✨
-                </p>
+                <div class="font-display font-bold text-xl text-slate-700">선생님이 다음 단계를 열어주실 때까지 기다려요!</div>
+                <p class="text-xs sm:text-sm text-slate-500">열려 있는 앞 단계 탭을 눌러 내 생각을 먼저 올려보세요 ✨</p>
               </div>
             `}
           </section>
 
-          <!-- 3) 내가 올린 의견 카드 (수정 / 삭제 가능) -->
+          <!-- 3) 내가 제출한 카드 (수정 / 삭제 가능) -->
           <section class="bg-white/95 rounded-[2rem] p-4 sm:p-5 border-4 border-white shadow-lg space-y-3">
-            <div class="flex items-center justify-between">
-              <h3 class="font-display font-bold text-lg text-slate-800">📝 내가 올린 생각 카드 (${myCards.length}개)</h3>
-            </div>
+            <h3 class="font-display font-bold text-lg text-slate-800">📝 내가 올린 생각 카드 (${myCards.length}개)</h3>
 
             ${myCards.length ? `
               <div class="space-y-2.5">
@@ -2088,26 +1852,26 @@
                   const colMeta = COLUMNS.find(col => col.key === c.col) || COLUMNS[0];
                   const isEditing = stu.editingCardId === c.id;
                   return `
-                    <div class="p-3.5 rounded-2xl border-2 ${myColor.bg} space-y-2">
+                    <div class="p-3.5 rounded-2xl border-2 ${mySticky.cardCls} space-y-2">
                       <div class="flex items-center justify-between gap-2">
                         <span class="px-2.5 py-0.5 rounded-full ${colMeta.badgeBg} font-display text-xs">${colMeta.shortTitle}</span>
-                        <div class="flex items-center gap-1.5">
-                          ${!isEditing ? `
-                            <button type="button" onclick="startEditMyCard('${c.id}')"
+                        ${!isEditing ? `
+                          <div class="flex items-center gap-1.5">
+                            <button type="button" onclick="startEditStudentCard('${c.id}')"
                               class="px-2.5 py-1 rounded-full bg-white text-slate-600 font-bold text-xs shadow-sm">✏️ 수정</button>
-                            <button type="button" onclick="removeCard('${c.id}')"
+                            <button type="button" onclick="deleteCardById('${c.id}')"
                               class="px-2.5 py-1 rounded-full bg-white text-rose-500 font-bold text-xs shadow-sm">🗑️ 삭제</button>
-                          ` : ''}
-                        </div>
+                          </div>
+                        ` : ''}
                       </div>
 
                       ${isEditing ? `
                         <div class="space-y-2">
-                          <input id="stu-edit-input-${c.id}" type="text" value="${stu.editingText}"
+                          <input id="stu-edit-box-${c.id}" type="text" value="${stu.editingText}"
                             class="w-full px-3 py-2 rounded-xl bg-white border-2 border-sky-300 outline-none text-sm font-bold" />
                           <div class="flex gap-2 justify-end">
-                            <button type="button" onclick="cancelEditMyCard()" class="px-3 py-1 rounded-xl bg-slate-200 text-xs font-bold">취소</button>
-                            <button type="button" onclick="saveEditMyCard('${c.id}')" class="px-3.5 py-1 rounded-xl bg-sky-500 text-white text-xs font-bold">저장</button>
+                            <button type="button" onclick="state.student.editingCardId=null; renderApp();" class="px-3 py-1 rounded-xl bg-slate-200 text-xs font-bold">취소</button>
+                            <button type="button" onclick="saveEditStudentCard('${c.id}')" class="px-3.5 py-1 rounded-xl bg-sky-500 text-white text-xs font-bold">저장</button>
                           </div>
                         </div>
                       ` : `
@@ -2122,24 +1886,22 @@
             `}
           </section>
 
-          <!-- 4) 우리 반 친구들의 실시간 의견 피드 (열린 단계만 표시 + 하트 공감) -->
+          <!-- 4) 우리 반 친구들의 실시간 의견 피드 & ❤️ 공감 -->
           <section class="bg-white/95 rounded-[2rem] p-4 sm:p-5 border-4 border-white shadow-lg space-y-3">
-            <div class="flex items-center justify-between">
-              <h3 class="font-display font-bold text-lg text-slate-800">🌈 우리 반 친구들 생각 구경하기 (${visibleFeedCards.length}개)</h3>
-            </div>
+            <h3 class="font-display font-bold text-lg text-slate-800">🌈 우리 반 친구들 생각 구경하기 (${classmateCards.length}개)</h3>
 
-            ${visibleFeedCards.length ? `
+            ${classmateCards.length ? `
               <div class="space-y-2.5">
-                ${visibleFeedCards.map(c => {
+                ${classmateCards.map(c => {
                   const colMeta = COLUMNS.find(col => col.key === c.col) || COLUMNS[0];
-                  const cColor = getNoteColorObj(c.colorId);
-                  const likedByMe = stu.likedCardIds.includes(c.id);
+                  const cSticky = getStickyColorObj(c.colorId);
+                  const liked = stu.likedIds.includes(c.id);
                   return `
-                    <div class="p-3.5 rounded-2xl border ${cColor.bg} flex items-start justify-between gap-3">
+                    <div class="p-3.5 rounded-2xl border ${cSticky.cardCls} flex items-start justify-between gap-3">
                       <div class="space-y-1">
                         <div class="flex items-center gap-1.5 flex-wrap">
                           <span class="px-2 py-0.5 rounded-full ${colMeta.badgeBg} font-display text-[11px]">${colMeta.shortTitle}</span>
-                          <span class="text-xs font-bold text-slate-600">${cColor.icon} ${c.author}</span>
+                          <span class="text-xs font-bold text-slate-700">${cSticky.icon} ${c.author}</span>
                           ${c.starred ? `<span class="px-2 py-0.5 rounded-full bg-amber-400 text-slate-900 font-display text-[10px]">⭐ 핵심 질문</span>` : ''}
                         </div>
                         <p class="font-bold text-sm sm:text-base text-slate-800 break-keep">${c.text}</p>
@@ -2147,7 +1909,7 @@
 
                       <button type="button" onclick="toggleCardLike('${c.id}')"
                         class="btn-clay shrink-0 px-3 py-1.5 rounded-full border font-bold text-xs flex items-center gap-1 shadow-sm ${
-                          likedByMe ? 'bg-rose-500 border-rose-500 text-white' : 'bg-white border-rose-200 text-rose-600'
+                          liked ? 'bg-rose-500 border-rose-500 text-white' : 'bg-white border-rose-200 text-rose-600'
                         }">
                         <span>❤️</span>
                         <span>${c.likes || 0}</span>
@@ -2160,14 +1922,14 @@
               <p class="text-xs text-slate-400 text-center py-4">아직 친구들이 올린 의견이 없어요!</p>
             `}
           </section>
-        </main>
+        </div>
       `;
     }
 
     /* =========================================================================
-       9. 보드 전체 결과 고해상도 PNG 이미지 저장 (HTML5 Canvas)
+       9. 보드 전체 결과 PNG 이미지 저장 (HTML5 Canvas 렌더링)
        ========================================================================= */
-    function wrapCanvasLines(ctx, text, maxWidth, maxLines = 3) {
+    function wrapTextLines(ctx, text, maxWidth, maxLines = 3) {
       const chars = text.split('');
       const lines = [];
       let line = '';
@@ -2185,74 +1947,71 @@
       return lines;
     }
 
-    function downloadBoardPNG() {
+    function exportBoardToPNG() {
       try {
-        const canvas = document.createElement('canvas');
-        const W = 1380;
-        const maxCardsPerCol = Math.max(
-          3,
-          ...COLUMNS.map(c => appState.cards.filter(card => card.col === c.key).length)
-        );
-        const cardH = 124;
-        const colAreaH = 115 + maxCardsPerCol * (cardH + 14);
-        const H = 290 + colAreaH + 140;
+        const cards = getCardsArray();
+        const maxPerCol = Math.max(3, ...COLUMNS.map(c => cards.filter(item => item.col === c.key).length));
+        const cardH = 122;
+        const colAreaH = 110 + maxPerCol * (cardH + 14);
+        const W = 1360;
+        const H = 250 + colAreaH + 125;
 
+        const canvas = document.createElement('canvas');
         canvas.width = W;
         canvas.height = H;
         const ctx = canvas.getContext('2d');
 
-        ctx.fillStyle = '#FFFDF7';
+        ctx.fillStyle = '#FFFDF9';
         ctx.fillRect(0, 0, W, H);
 
-        // 상단 배너
-        const grad = ctx.createLinearGradient(40, 28, W - 40, 220);
+        // 상단 헤더 배너
+        const grad = ctx.createLinearGradient(40, 28, W - 40, 195);
         grad.addColorStop(0, '#E0F2FE');
-        grad.addColorStop(0.5, '#D1FAE5');
-        grad.addColorStop(1, '#FCE7F3');
+        grad.addColorStop(0.5, '#DCFCE7');
+        grad.addColorStop(1, '#FFE4E6');
         ctx.fillStyle = grad;
         ctx.beginPath();
-        ctx.roundRect(40, 28, W - 80, 200, 30);
+        ctx.roundRect(40, 28, W - 80, 175, 28);
         ctx.fill();
 
-        ctx.fillStyle = '#1E293B';
+        ctx.fillStyle = '#334155';
         ctx.font = 'bold 20px "Noto Sans KR", sans-serif';
-        ctx.fillText(`🧠 흥부쌤의 See Think Wonder 비주얼 보드 (방 코드: ${appState.roomCode})`, 72, 76);
+        ctx.fillText(`🧠 흥부쌤의 See Think Wonder 비주얼 보드  |  방 코드: ${state.roomCode}`, 70, 76);
 
+        ctx.fillStyle = '#0F172A';
         ctx.font = 'bold 38px "HakgyoansimDunggeunmiso", "Jua", "Noto Sans KR", sans-serif';
-        ctx.fillText(appState.room.title || 'See Think Wonder 비주얼 보드', 72, 132);
+        ctx.fillText(state.roomData.topic || 'See Think Wonder 비주얼 보드', 70, 134);
 
-        ctx.fillStyle = '#475569';
-        ctx.font = '19px "Noto Sans KR", sans-serif';
-        wrapCanvasLines(ctx, appState.room.prompt || '', W - 150, 2).forEach((ln, i) => {
-          ctx.fillText(ln, 72, 174 + i * 26);
-        });
+        ctx.fillStyle = '#64748B';
+        ctx.font = 'bold 17px "Noto Sans KR", sans-serif';
+        ctx.fillText(`총 ${cards.length}개의 생각 카드 기록`, 70, 174);
 
         // 3단 칼럼
         const colW = (W - 120) / 3;
-        const startY = 256;
+        const startY = 228;
 
-        COLUMNS.forEach((col, cIdx) => {
-          const x = 40 + cIdx * (colW + 20);
+        COLUMNS.forEach((col, idx) => {
+          const x = 40 + idx * (colW + 20);
           ctx.fillStyle = col.lightHex;
           ctx.strokeStyle = col.borderHex;
           ctx.lineWidth = 3;
           ctx.beginPath();
-          ctx.roundRect(x, startY, colW, colAreaH, 26);
+          ctx.roundRect(x, startY, colW, colAreaH, 24);
           ctx.fill();
           ctx.stroke();
 
           ctx.fillStyle = col.hex;
           ctx.beginPath();
-          ctx.roundRect(x + 14, startY + 14, colW - 28, 58, 16);
+          ctx.roundRect(x + 14, startY + 14, colW - 28, 56, 16);
           ctx.fill();
 
-          const colCards = appState.cards.filter(c => c.col === col.key);
+          const list = cards.filter(c => c.col === col.key);
           ctx.fillStyle = '#FFFFFF';
-          ctx.font = 'bold 24px "HakgyoansimDunggeunmiso", "Jua", "Noto Sans KR", sans-serif';
-          ctx.fillText(`${col.shortTitle} (${colCards.length})`, x + 30, startY + 51);
+          ctx.font = 'bold 23px "HakgyoansimDunggeunmiso", "Jua", "Noto Sans KR", sans-serif';
+          ctx.fillText(`${col.shortTitle} (${list.length})`, x + 28, startY + 50);
 
-          colCards.forEach((card, idx) => {
-            const cy = startY + 90 + idx * (cardH + 14);
+          list.forEach((card, cIdx) => {
+            const cy = startY + 86 + cIdx * (cardH + 14);
             ctx.fillStyle = '#FFFFFF';
             ctx.strokeStyle = col.borderHex;
             ctx.lineWidth = 2;
@@ -2267,98 +2026,54 @@
 
             ctx.fillStyle = '#1E293B';
             ctx.font = 'bold 17px "Noto Sans KR", sans-serif';
-            wrapCanvasLines(ctx, card.text, colW - 60, 3).forEach((ln, li) => {
-              ctx.fillText(ln, x + 30, cy + 56 + li * 23);
+            wrapTextLines(ctx, card.text, colW - 60, 3).forEach((line, li) => {
+              ctx.fillText(line, x + 30, cy + 56 + li * 23);
             });
           });
         });
 
-        // 하단 핵심 질문 바
-        const footerY = startY + colAreaH + 22;
+        // 하단 핵심 질문 요약 바
+        const footerY = startY + colAreaH + 20;
         ctx.fillStyle = '#FAF5FF';
         ctx.strokeStyle = '#D8B4FE';
         ctx.lineWidth = 3;
         ctx.beginPath();
-        ctx.roundRect(40, footerY, W - 80, 92, 22);
+        ctx.roundRect(40, footerY, W - 80, 86, 22);
         ctx.fill();
         ctx.stroke();
 
-        const starred = appState.cards.filter(c => c.starred);
+        const starred = cards.filter(c => c.starred);
         ctx.fillStyle = '#6B21A8';
-        ctx.font = 'bold 21px "HakgyoansimDunggeunmiso", "Jua", "Noto Sans KR", sans-serif';
-        ctx.fillText('⭐ 우리 반의 핵심 탐구 질문 (Key Wonders):', 66, footerY + 38);
+        ctx.font = 'bold 20px "HakgyoansimDunggeunmiso", "Jua", "Noto Sans KR", sans-serif';
+        ctx.fillText('⭐ 우리 반 핵심 탐구 질문:', 66, footerY + 36);
 
         ctx.fillStyle = '#334155';
-        ctx.font = 'bold 17px "Noto Sans KR", sans-serif';
+        ctx.font = 'bold 16px "Noto Sans KR", sans-serif';
         const summary = starred.length
           ? starred.slice(0, 2).map(s => `“${s.text}” (${s.author})`).join('   |   ')
-          : '우리 반이 함께 모은 소중한 관찰, 생각, 질문의 기록입니다.';
-        ctx.fillText(summary.slice(0, 86), 66, footerY + 70);
+          : '우리 반이 함께 모은 소중한 관찰, 추론, 탐구 질문의 기록입니다.';
+        ctx.fillText(summary.slice(0, 88), 66, footerY + 66);
 
         const link = document.createElement('a');
-        link.download = `SeeThinkWonder_비주얼보드_방${appState.roomCode}.png`;
+        link.download = `SeeThinkWonder_비주얼보드_방${state.roomCode}.png`;
         link.href = canvas.toDataURL('image/png');
         link.click();
-        showToast('🖼️ See Think Wonder 비주얼 보드가 PNG 이미지로 저장되었어요!', 'sky');
-      } catch (e) {
-        showToast('이미지 저장 중 오류가 발생했어요.', 'rose');
+        showToast('🖼️ 보드 전체 이미지(PNG)가 저장되었습니다!', 'sky');
+      } catch (err) {
+        showToast('이미지 저장 중 오류가 발생했습니다.', 'rose');
       }
     }
 
     /* =========================================================================
-       10. 전역 함수 바인딩 & URL 파라미터 자동 입장 처리
+       10. 페이지 로드 시 URL 파라미터 (?room=XXXX) 감지 및 앱 시작
        ========================================================================= */
-    Object.assign(window, {
-      RealtimeBackend,
-      appState,
-      renderApp,
-      openModal,
-      closeModal,
-      enterAsTeacher,
-      goStudentJoinScreen,
-      backToLanding,
-      submitStudentJoin,
-      openInviteModal,
-      copyInviteLink,
-      changeTeacherStageMode,
-      toggleAllowLikes,
-      handleTeacherImageFile,
-      applyStimulusUrl,
-      openSampleModal,
-      applySampleToRoom,
-      clearAllCardsInRoom,
-      toggleObsTool,
-      toggleQuadrant,
-      revealAllQuadrants,
-      submitTeacherQuickCard,
-      moveCardColumn,
-      toggleCardStar,
-      toggleCardLike,
-      removeCard,
-      openSpotlightModal,
-      selectStudentTab,
-      insertStudentStarter,
-      submitStudentCard,
-      startEditMyCard,
-      cancelEditMyCard,
-      saveEditMyCard,
-      openStudentZoomImage,
-      downloadBoardPNG
-    });
-
-    window.addEventListener('DOMContentLoaded', async () => {
-      await RealtimeBackend.init();
-
-      // URL 파라미터(?room=XXXX 또는 ?room=XXXX&role=student) 감지 시 학생 입장 화면으로 직행
+    window.addEventListener('DOMContentLoaded', () => {
       const params = new URLSearchParams(window.location.search);
       const roomParam = (params.get('room') || '').trim();
-      const roleParam = (params.get('role') || '').trim();
 
-      if (roomParam && /^\d{4}$/.test(roomParam)) {
-        appState.student.joinCodeInput = roomParam;
-        appState.screen = 'student-join';
-      } else if (roleParam === 'student') {
-        appState.screen = 'student-join';
+      if (/^\d{4}$/.test(roomParam)) {
+        state.student.codeInput = roomParam;
+        state.view = 'student-entry';
       }
 
       renderApp();
