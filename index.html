@@ -556,7 +556,17 @@
       bc: null,
 
       async init() {
-        const cfg = resolveFirebaseConfig();
+        const firebaseConfig = {
+  apiKey: "AIzaSyBXTTATzNnQSC_NEoWOd3zX0r_rsIIwmXk",
+  authDomain: "stwboard.firebaseapp.com",
+  databaseURL: "https://stwboard-default-rtdb.firebaseio.com",
+  projectId: "stwboard",
+  storageBucket: "stwboard.firebasestorage.app",
+  messagingSenderId: "475386386185",
+  appId: "1:475386386185:web:4b6685c92280027bca25d8",
+  measurementId: "G-XSSWM2D2MT"
+};
+
         if (cfg) {
           try {
             const app = initializeApp(cfg);
